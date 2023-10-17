@@ -1,8 +1,8 @@
 # Portfolio project IDATA1003 - 2023
 This file uses Mark Down syntax. For more information see [here](https://www.markdownguide.org/basic-syntax/).
 
-STUDENT NAME = "Your name"  
-STUDENT ID = "Your ID"
+STUDENT NAME = Charlotte Corapi  
+STUDENT ID = 558689 CHECK THAT YOU SHOULDNT BE USING CANDIDATE NUMBER INSTEAD (10058)
 
 ## Project description
 
@@ -14,7 +14,7 @@ STUDENT ID = "Your ID"
 
 ## Link to repository
 
-[//]: # (TODO: Include a link to your repository here.)
+https://gitlab.stud.idi.ntnu.no/cacorapi/traindispatchsystem.git
 
 ## How to run the project
 
