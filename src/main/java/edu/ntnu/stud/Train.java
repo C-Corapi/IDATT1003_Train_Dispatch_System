@@ -4,26 +4,24 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
-public class Train {
+public class Train{
     private String departureTime;
     private String line;
     private int trainNumber;
-    private final String destination;
+    private String destination;
     private int track;
     private int delay;
     private final List<Integer> trainNumbers = new ArrayList<Integer>();
     private final List<Integer> tracks = new ArrayList<>();
     Random random = new Random();
 
-    public Train() {
+    public Train(int delay) {
         //combine all the details to make a train object
         setDepartureTime();
         setLine();
-        setTrainNumber();
         setDestination();
         setTrack();
-        setDelay(int delay);
-
+        updateDelay(delay);
     }
 
     public void setDepartureTime() {
@@ -40,7 +38,6 @@ public class Train {
         }
         this.departureTime = String.format("%02d:%02d", hour, minute);
         }
-
     public String getDepartureTime() {
         return this.departureTime;
     }
@@ -53,27 +50,17 @@ public class Train {
         return this.line;
     }
 
-    public void setTrainNumber() {
-        this.trainNumber = random.nextInt(200) + 10;
-        if (trainNumbers.contains(this.trainNumber)) {
-            setTrainNumber();
-        } else {
-            trainNumbers.add(this.trainNumber);
-        }
-    }
-    public int getTrainNumber() {
-        return this.trainNumber;
-    }
-
-    public void setDestination() {
+    public void setDestination(String destination){
         List<String> destinations = List.of(
                 "Paris", "London", "Rome", "Barcelona", "Berlin",
                 "Amsterdam", "Vienna", "Zurich", "Prague", "Budapest",
                 "Athens", "Stockholm", "Warsaw", "Lisbon", "Brussels",
                 "Copenhagen", "Helsinki", "Dublin", "Krakow"
         );
-        this.line = destinations.get(random.nextInt(destinations.size()));
-
+        if (!destination.isEmpty()){
+            this.destination = destination;
+        }
+        this.destination = destinations.get(random.nextInt(destinations.size()));
     }
     public String getDestination() {
         return this.destination;
@@ -91,8 +78,9 @@ public class Train {
         return this.track;
     }
 
-    public void setDelay(int delay) {
-        this.delay = delay;
+    public void updateDelay(int newDelay){
+        this.delay = newDelay;
+        setDepartureTime();
     }
     public int getDelay() {
         return this.delay;
