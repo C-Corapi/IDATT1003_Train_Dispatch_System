@@ -7,7 +7,6 @@ import java.util.Random;
 public class Train{
     private String departureTime;
     private String line;
-    private int trainNumber;
     private String destination;
     private int track;
     private int delay;
@@ -15,13 +14,13 @@ public class Train{
     private final List<Integer> tracks = new ArrayList<>();
     Random random = new Random();
 
-    public Train(int delay) {
+    public Train(int delay, String destination) {
         //combine all the details to make a train object
         setDepartureTime();
         setLine();
-        setDestination();
+        setDestination(destination);
         setTrack();
-        updateDelay(delay);
+        setDelay(delay);
     }
 
     public void setDepartureTime() {
@@ -78,7 +77,7 @@ public class Train{
         return this.track;
     }
 
-    public void updateDelay(int newDelay){
+    public void setDelay(int newDelay){
         this.delay = newDelay;
         setDepartureTime();
     }
