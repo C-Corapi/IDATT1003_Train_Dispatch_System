@@ -6,14 +6,17 @@ import com.google.common.collect.Multimap;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
+import java.time.LocalTime;
 
 public class TrainDeparture {
+    private LocalTime time;
     private int trainNumber;
     private final List<Integer> trainNumbers = new ArrayList<Integer>();
     private final Multimap<Integer, Train> trains = ArrayListMultimap.create();
     Random random = new Random();
 
-    public TrainDeparture(String time) {
+    public TrainDeparture(int hour, int minute) {
+        time = LocalTime.of(hour, minute, 0);
         for (int i = 0; i < 20; i++) {
             Train train = new Train(0, "");
             setTrainNumber();
@@ -22,7 +25,8 @@ public class TrainDeparture {
             if (hasConflictingDeparture(train)) {
                 i--;
                 continue;
-            }trains.put(getTrainNumber(), train);
+            }
+            trains.put(getTrainNumber(), train);
         }
     }
 
@@ -45,6 +49,7 @@ public class TrainDeparture {
             trainNumbers.add(this.trainNumber);
         }
     }
+
     public int getTrainNumber() {
         return this.trainNumber;
     }
@@ -67,13 +72,14 @@ public class TrainDeparture {
     }
 
     public void updateDelay(int trainNumber, int delay) throws IllegalArgumentException {
-        if(!trains.containsKey(trainNumber)) {
+        if (!trains.containsKey(trainNumber)) {
             throw new IllegalArgumentException("Train number does not exist");
         } else if (delay < 0) {
             throw new IllegalArgumentException("Delay cannot be negative");
         }
         trains.get(trainNumber).iterator().next().setDelay(delay);
     }
+
     public int getDelay(int trainNumber) {
         return trains.get(trainNumber).iterator().next().getDelay();
     }
@@ -86,8 +92,36 @@ public class TrainDeparture {
         }
     }
 
-    public void displayTable() {
+    public Multimap<Integer, Train> removeDepartedTrains() {
+        Multimap<Integer, Train> availableTrains = ArrayListMultimap.create();
+        for (int trainNumber : trains.keySet()) {
+            String[] splitTrainTime = trains.get(trainNumber).iterator().next().getDepartureTime().split(":");
+            int trainHour = Integer.parseInt(splitTrainTime[0]);
+            int trainMinute = Integer.parseInt(splitTrainTime[1]);
+            if (time.getHour() < trainHour) {
+                availableTrains.put(trainNumber, trains.get(trainNumber).iterator().next());
+            } else if (time.getHour() == trainHour && time.getMinute() <= trainMinute) {
+                availableTrains.put(trainNumber, trains.get(trainNumber).iterator().next());
+            }
+        }
+        return availableTrains;
+    }
 
+    public String displayTable() {
+        StringBuilder table = new StringBuilder();
+        table.append("Train\tDeparture\tLine\tDestination\tTrack\tDelay\n");
+        table.append("-----------------------------------------------------\n");
+
+        for (int trainNumber : removeDepartedTrains().keySet()) {
+            table.append(trainNumber).append("\t");
+            table.append(getDepartureTime(trainNumber)).append("\t");
+            table.append(getLine(trainNumber)).append("\t");
+            table.append(getDestination(trainNumber)).append("\t");
+            table.append(getTrack(trainNumber)).append("\t");
+            table.append(getDelay(trainNumber)).append("\n");
+        }
+
+        return table.toString();
     }
 }
 
