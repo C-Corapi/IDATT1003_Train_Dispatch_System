@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
-public class Train{
+public class Train {
     private String departureTime;
     private String line;
     private String destination;
@@ -34,6 +34,18 @@ public class Train{
             } else {
                 minute += getDelay();
             }
+        }
+        this.departureTime = String.format("%02d:%02d", hour, minute);
+    }
+    public void updateDepartureTime() {
+        String[] time = getDepartureTime().split(":");
+        int hour = Integer.parseInt(time[0]);
+        int minute = Integer.parseInt(time[1]);
+        if (getDelay() + minute > 60) {
+            hour += 1;
+            minute = getDelay() + minute - 60;
+        } else {
+            minute += getDelay();
         }
         this.departureTime = String.format("%02d:%02d", hour, minute);
         }
@@ -78,8 +90,8 @@ public class Train{
     }
 
     public void setDelay(int newDelay){
-        this.delay = newDelay;
-        setDepartureTime();
+        this.delay += newDelay;
+        updateDepartureTime();
     }
     public int getDelay() {
         return this.delay;

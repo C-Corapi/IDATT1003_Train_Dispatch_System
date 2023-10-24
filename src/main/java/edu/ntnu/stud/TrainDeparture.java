@@ -41,6 +41,10 @@ public class TrainDeparture {
         return false;
     }
 
+    public void updateTime(int newHour, int newMinute) {
+        time = LocalTime.of(newHour, newMinute, 0);
+    }
+
     public void setTrainNumber() {
         this.trainNumber = random.nextInt(200) + 10;
         if (trainNumbers.contains(this.trainNumber)) {
@@ -49,7 +53,6 @@ public class TrainDeparture {
             trainNumbers.add(this.trainNumber);
         }
     }
-
     public int getTrainNumber() {
         return this.trainNumber;
     }
@@ -61,7 +64,6 @@ public class TrainDeparture {
     public String getLine(int trainNumber) {
         return trains.get(trainNumber).iterator().next().getLine();
     }
-
 
     public String getDestination(int trainNumber) {
         return trains.get(trainNumber).iterator().next().getDestination();
@@ -79,7 +81,6 @@ public class TrainDeparture {
         }
         trains.get(trainNumber).iterator().next().setDelay(delay);
     }
-
     public int getDelay(int trainNumber) {
         return trains.get(trainNumber).iterator().next().getDelay();
     }
@@ -102,26 +103,27 @@ public class TrainDeparture {
                 availableTrains.put(trainNumber, trains.get(trainNumber).iterator().next());
             } else if (time.getHour() == trainHour && time.getMinute() <= trainMinute) {
                 availableTrains.put(trainNumber, trains.get(trainNumber).iterator().next());
-            }
+            } //reorder based on departure time
         }
         return availableTrains;
     }
 
     public String displayTable() {
-        StringBuilder table = new StringBuilder();
-        table.append("Train\tDeparture\tLine\tDestination\tTrack\tDelay\n");
-        table.append("-----------------------------------------------------\n");
+        StringBuilder displayTable = new StringBuilder();
+        displayTable.append("Train\tDeparture\tLine\tDestination\tTrack\tDelay\n");
+        displayTable.append("-----------------------------------------------------\n");
 
         for (int trainNumber : removeDepartedTrains().keySet()) {
-            table.append(trainNumber).append("\t");
-            table.append(getDepartureTime(trainNumber)).append("\t");
-            table.append(getLine(trainNumber)).append("\t");
-            table.append(getDestination(trainNumber)).append("\t");
-            table.append(getTrack(trainNumber)).append("\t");
-            table.append(getDelay(trainNumber)).append("\n");
-        }
+            displayTable.append(trainNumber).append("\t");
+            displayTable.append(getDepartureTime(trainNumber)).append("\t");
+            displayTable.append(getLine(trainNumber)).append("\t");
+            displayTable.append(getDestination(trainNumber)).append("\t");
+            displayTable.append(getTrack(trainNumber)).append("\t");
+            displayTable.append(getDelay(trainNumber)).append("\n");
+        } displayTable.append("\n-----------------------------------------------------\n");
+        //Fix spacing
 
-        return table.toString();
+        return displayTable.toString();
     }
 }
 

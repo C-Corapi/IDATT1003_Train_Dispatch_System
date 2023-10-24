@@ -7,7 +7,9 @@ public class Operator {
         return "To make changes to the departure table, please select one of the options below\n" +
                 "1. Add new train\n" +
                 "2. Add delay to train\n" +
-                "3. Exit program";
+                "3. Change time\n" +
+                "4. Exit program\n" +
+                "\n-----------------------------------------------------\n";
     }
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
@@ -47,13 +49,25 @@ public class Operator {
                     System.out.println(trainDeparture.displayTable());
                     break;
                 case (3):
+                    System.out.println("You have chosen to change the time, please enter the following details:");
+                    System.out.print("Set the hour: ");
+                    int newHour = scanner.nextInt();
+                    System.out.print("Set the minute: ");
+                    int newMinute = scanner.nextInt();
+
+                    System.out.println("Great! Here is the current departure table:");
+                    trainDeparture.updateTime(newHour, newMinute);
+                    System.out.println(trainDeparture.displayTable());
+                    break;
+                case (4):
+                    System.out.println("Goodbye!");
                     System.exit(0);
                     break;
                 default:
                     System.out.println("Invalid choice. Please select one of the options shown.");
-                    scanner.close();
-        }
+                    System.out.println("-----------------------------------------------------\n");
             }
         }
+    }
 }
 
