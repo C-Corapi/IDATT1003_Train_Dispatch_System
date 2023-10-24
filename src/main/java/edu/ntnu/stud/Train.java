@@ -11,7 +11,6 @@ public class Train {
     private String destination;
     private int track;
     private int delay;
-    private final List<Integer> trainNumbers = new ArrayList<Integer>();
     private final List<Integer> tracks = new ArrayList<>();
     Random random = new Random();
 
