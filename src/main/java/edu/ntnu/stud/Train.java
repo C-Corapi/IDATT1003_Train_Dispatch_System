@@ -12,14 +12,20 @@ public class Train {
     private int track;
     private int delay;
     private final List<Integer> tracks = new ArrayList<>();
+    private List<String> destinations = List.of(
+            "Paris", "London", "Rome", "Barcelona", "Berlin",
+            "Amsterdam", "Vienna", "Zurich", "Prague", "Budapest",
+            "Athens", "Stockholm", "Warsaw", "Lisbon", "Brussels",
+            "Copenhagen", "Helsinki", "Dublin", "Krakow"
+    );
     Random random = new Random();
 
-    public Train(int delay, String destination) {
+    public Train(int delay, String destination, int track) {
         //combine all the details to make a train object
         setDepartureTime();
         setLine();
         setDestination(destination);
-        setTrack();
+        setTrack(track);
         setDelay(delay);
     }
 
@@ -61,13 +67,8 @@ public class Train {
     }
 
     public void setDestination(String destination){
-        List<String> destinations = List.of(
-                "Paris", "London", "Rome", "Barcelona", "Berlin",
-                "Amsterdam", "Vienna", "Zurich", "Prague", "Budapest",
-                "Athens", "Stockholm", "Warsaw", "Lisbon", "Brussels",
-                "Copenhagen", "Helsinki", "Dublin", "Krakow"
-        );
         if (!destination.isEmpty()){
+            destinations.add(destination);
             this.destination = destination;
         }
         this.destination = destinations.get(random.nextInt(destinations.size()));
@@ -76,13 +77,12 @@ public class Train {
         return this.destination;
     }
 
-    public void setTrack() {
-        this.track = random.nextInt(30) + 1;
-        if (tracks.contains(this.track)) {
-            setTrack();
-        } else {
-            tracks.add(this.track);
-        }
+    public void setTrack(int track) throws IllegalArgumentException {
+        if (track != 0) {
+            this.track = track;
+        } else if (tracks.contains(track)) {
+            throw new IllegalArgumentException("Track is already occupied");
+        } this.track = -1;
     }
     public int getTrack() {
         return this.track;

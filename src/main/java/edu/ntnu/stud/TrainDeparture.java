@@ -12,13 +12,14 @@ public class TrainDeparture{
     private LocalTime time;
     private int trainNumber;
     private final List<Integer> trainNumbers = new ArrayList<Integer>();
+    private final List<Integer> occupiedTracks = new ArrayList<Integer>();
     private final Multimap<Integer, Train> trains = ArrayListMultimap.create();
     Random random = new Random();
 
     public TrainDeparture(int hour, int minute) {
         time = LocalTime.of(hour, minute, 0);
         for (int i = 0; i < 20; i++) {
-            Train train = new Train(0, "");
+            Train train = new Train(0, "", 0);
             setTrainNumber();
 
             if (hasConflictingDeparture(train)) {
@@ -56,7 +57,9 @@ public class TrainDeparture{
         return this.trainNumber;
     }
 
-    public LocalTime getDepartureTime(int trainNumber) {
+    public LocalTime getTime() {
+        return this.time;
+    } LocalTime getDepartureTime(int trainNumber) {
         return trains.get(trainNumber).iterator().next().getDepartureTime();
     }
 
@@ -68,6 +71,9 @@ public class TrainDeparture{
         return trains.get(trainNumber).iterator().next().getDestination();
     }
 
+    public void updateTrack(int TrainNumber, int track) {
+        trains.get(trainNumber).iterator().next().setTrack(track);
+    }
     public int getTrack(int trainNumber) {
         return trains.get(trainNumber).iterator().next().getTrack();
     }
@@ -84,35 +90,33 @@ public class TrainDeparture{
         return trains.get(trainNumber).iterator().next().getDelay();
     }
 
-    public void addDeparture(int delay, String destination) {
-        Train train = new Train(delay, destination);
+    public void addDeparture(int delay, String destination, int track) {
+        Train train = new Train(delay, destination, track);
         setTrainNumber();
         trains.put(getTrainNumber(), train);
     }
 
-    public Multimap<Integer, Train> removeDepartedTrains() {
-        Multimap<Integer, Train> availableTrains = ArrayListMultimap.create();
-        for (int trainNumber : trains.keySet()) {
-            int trainHour = trains.get(trainNumber).iterator().next().getDepartureTime().getHour();
-            int trainMinute = trains.get(trainNumber).iterator().next().getDepartureTime().getMinute();
-
-            if (time.getHour() < trainHour) {
-                availableTrains.put(trainNumber, trains.get(trainNumber).iterator().next());
-            } else if (time.getHour() == trainHour && time.getMinute() <= trainMinute) {
-                availableTrains.put(trainNumber, trains.get(trainNumber).iterator().next());
-            } //reorder based on departure time
-        }
-        return availableTrains;
+    public String getTrainfromNumber(trainNumber) throws new IllegalArgumentException {
+        if (!trains.containsKey(trainNumber)) {
+            throw new IllegalArgumentException("Train number does not exist");
+        } //use stream to filter
+        return trains.get(trainNumber).iterator().next().toString();
     }
 
-    //public int compareTo(Train train) {}//reorder based on departure time
+    public String getTrainsfromDestination(String destination) throws IllegalArgumentException {
+        if (destination.isEmpty()) {
+            throw new IllegalArgumentException("Destination cannot be empty");
+        } else if (!destinations.contains(destination)) {
+            throw new IllegalArgumentException("Destination does not exist");
+        } //use stream to filter
+    }
 
     public String displayTable() { //Fix spacing
         StringBuilder display = new StringBuilder();
         display.append("Train\tDeparture\tLine\tDestination\tTrack\tDelay\n");
         display.append("-----------------------------------------------------\n");
 
-        for (int trainNumber : removeDepartedTrains().keySet()) {
+        for (int trainNumber : getAvailableTrains().keySet()) {
             display.append(trainNumber).append("\t");
             display.append(getDepartureTime(trainNumber)).append("\t");
             display.append(getLine(trainNumber)).append("\t");
@@ -121,6 +125,9 @@ public class TrainDeparture{
             display.append(getDelay(trainNumber)).append("\n");
         } display.append("\n-----------------------------------------------------\n");
         return display.toString();
+    }
+    public String getDisplayTable() {
+        return DisplayInterface.displayTable();
     }
 }
 
