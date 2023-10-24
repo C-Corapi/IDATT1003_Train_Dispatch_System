@@ -1,8 +1,12 @@
 package edu.ntnu.stud;
 
+import java.time.LocalTime;
 import java.util.Scanner;
 
 public class Operator {
+    Departures departures;
+    private static LocalTime time;
+
     public static String operatorMenu() {
         return "To make changes to the departure table, please select one of the options below\n" +
                 "1. Display departure table" +
@@ -16,86 +20,64 @@ public class Operator {
                 "\n-----------------------------------------------------\n";
     }
 
-    public static void main(String[] args) {
-        int choice;
-        Scanner scanner = new Scanner(System.in);
-        System.out.println("Welcome to the train operator menu. To begin, please enter the local time in 24h format");
-        System.out.print("Set the hour: ");
-        int hour = scanner.nextInt();
-        System.out.print("Set the minute: ");
-        int minute = scanner.nextInt();
+    public Operator(int hour, int minute) {
+        time = LocalTime.of(hour, minute, 0);
+        departures = new Departures();
+    }
 
-        System.out.println("Great! Here is the current departure table:");
-        TrainDeparture trainDeparture = new TrainDeparture(hour, minute);
-        System.out.println(trainDeparture.displayTable());
-       do {
-            System.out.println(operatorMenu());
-            System.out.print("Please enter your choice: ");
-            choice = scanner.nextInt();
+    public String getDisplay() { //Choice 1
+        Display display = new Display();
+        return display.getDisplay();
+    }
 
-            switch (choice) {
-                case 1:
-                    System.out.println(trainDeparture.displayTable());
-                    break;
-                case 2:
-                    System.out.println("To add a new departure, please enter the following details:");
-                    System.out.println("Delay in minutes: ");
-                    int delay = scanner.nextInt();
-                    System.out.println("Destination: ");
-                    String destination = scanner.nextLine();
-                    System.out.println("Track (to postpone track assignment, enter 0): ");
-                    int track = scanner.nextInt();
+    public void addDeparture(int delay, String destination, int track) { //Choice 2
+        departures.addDeparture(delay, destination, track);
+    }
 
-                    trainDeparture.addDeparture(delay, destination, track);
-                    break;
-                case 3:
-                    System.out.println("To assign a track to a train, please enter the following details:");
-                    System.out.println("Train number: ");
-                    int trainNumber = scanner.nextInt();
-                    System.out.println("Track number: ");
-                    int trackNumber = scanner.nextInt();
+    public void updateTrack(int TrainNumber, int track) { //Choice 3
+        departures.updateTrack(TrainNumber, track);
+    }
 
-                    trainDeparture.updateTrack(trainNumber, trackNumber);
-                    break;
-                case 4:
-                    System.out.println("To add a delay to a train, please enter the following details:");
-                    System.out.println("Train number: ");
-                    int trainNumber = scanner.nextInt();
-                    System.out.println("Delay in minutes: ");
-                    int delayMinutes = scanner.nextInt();
+    public String getLine(int trainNumber) {
+        return trains.get(trainNumber).iterator().next().getLine();
+    }
 
-                    trainDeparture.updateDelay(trainNumber, delayMinutes);
-                    break;
-                case 5://Find train based on train number
-                    System.out.println("To search for a train based on its number, please enter the following details");
-                    System.out.println("Train number: ");
-                    int trainNumber = scanner.nextInt();
-                    System.out.println(trainDeparture.getTrainfromNumber(trainNumber)));
-                    break;
-                case 6: //Find train based on destination
-                    System.out.println("To search for trains based on destination, please enter the following details");
-                    System.out.println("Destination: ");
-                    int destination = scanner.nextInt();
-                    System.out.println(trainDeparture.getTrainsfromDestination(destination)));
-                    break;
-                case 7:
-                    System.out.println("To change the time, please enter the following details:");
-                    System.out.print("Set the hour: ");
-                    int newHour = scanner.nextInt();
-                    System.out.print("Set the minute: ");
-                    int newMinute = scanner.nextInt();
-                    System.out.println("Great! You have set the time to " + trainDeparture.getTime());
-                    break;
-                default:
-                    if (choice != 8) {
-                        System.out.println("Invalid choice. Please select one of the options shown.");
-                        System.out.println("\n-----------------------------------------------------\n");
-                    }
-            }
-        } while (choice != 8);
-        System.out.println("Operator menu closed. Goodbye!");
-        scanner.close();
-        System.exit(0);
+    public String getDestination(int trainNumber) {
+        return trains.get(trainNumber).iterator().next().getDestination();
+    }
+
+    public void updateDelay(int trainNumber, int delay) throws IllegalArgumentException { //Choice 4
+        if (!trains.containsKey(trainNumber)) {
+            throw new IllegalArgumentException("Train number does not exist");
+        } else if (delay < 0) {
+            throw new IllegalArgumentException("Delay cannot be negative");
+        }
+        departures.trains.get(trainNumber).iterator().next().setDelay(delay);
+    }
+
+    public String getTrainfromNumber(int trainNumber) throws new IllegalArgumentException { //Choice 5
+        if (!trains.containsKey(trainNumber)) {
+            throw new IllegalArgumentException("Train number does not exist");
+        } //use stream to filter
+        //return trains.get(trainNumber).iterator().next().toString();
+        return null;
+    }
+
+    public String getTrainsfromDestination(String destination) throws IllegalArgumentException { //Choice 6
+        if (destination.isEmpty()) {
+            throw new IllegalArgumentException("Destination cannot be empty");
+        } else if (!destinations.contains(destination)) {
+            throw new IllegalArgumentException("Destination does not exist");
+        } //use stream to filter
+        return null;
+    }
+    public void updateTime(int newHour, int newMinute) { //Choice 7
+
+        time = LocalTime.of(newHour, newMinute, 0);
+    }
+
+    public static LocalTime getTime() {
+        return time;
     }
 }
 

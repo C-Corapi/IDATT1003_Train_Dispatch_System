@@ -11,7 +11,7 @@ public class Train {
     private String destination;
     private int track;
     private int delay;
-    private final List<Integer> tracks = new ArrayList<>();
+    private List<Integer> tracks = new ArrayList<>();
     private List<String> destinations = List.of(
             "Paris", "London", "Rome", "Barcelona", "Berlin",
             "Amsterdam", "Vienna", "Zurich", "Prague", "Budapest",
@@ -20,6 +20,14 @@ public class Train {
     );
     Random random = new Random();
 
+    /**
+     * Constructor for Train
+     * @param delay
+     * @param destination
+     * @param track
+     * @throws IllegalArgumentException
+     *
+     */
     public Train(int delay, String destination, int track) {
         //combine all the details to make a train object
         setDepartureTime();
@@ -62,6 +70,7 @@ public class Train {
         List<String> lines = List.of("A1", "B2", "C3", "D4");
         this.line = lines.get(random.nextInt(lines.size()));
     }
+
     public String getLine() {
         return this.line;
     }
