@@ -3,9 +3,10 @@ package edu.ntnu.stud;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
+import java.time.LocalTime;
 
 public class Train {
-    private String departureTime;
+    private LocalTime departureTime;
     private String line;
     private String destination;
     private int track;
@@ -35,21 +36,20 @@ public class Train {
                 minute += getDelay();
             }
         }
-        this.departureTime = String.format("%02d:%02d", hour, minute);
+        this.departureTime = LocalTime.of(hour, minute);
     }
     public void updateDepartureTime() {
-        String[] time = getDepartureTime().split(":");
-        int hour = Integer.parseInt(time[0]);
-        int minute = Integer.parseInt(time[1]);
+        int hour = getDepartureTime().getHour();
+        int minute = getDepartureTime().getMinute();
         if (getDelay() + minute > 60) {
             hour += 1;
             minute = getDelay() + minute - 60;
         } else {
             minute += getDelay();
         }
-        this.departureTime = String.format("%02d:%02d", hour, minute);
+        this.departureTime = LocalTime.of(hour, minute);
         }
-    public String getDepartureTime() {
+    public LocalTime getDepartureTime() {
         return this.departureTime;
     }
 
