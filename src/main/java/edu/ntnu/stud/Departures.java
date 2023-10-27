@@ -12,7 +12,6 @@ public class Departures {
     private int trainNumber;
     private final List<Integer> trainNumbers = new ArrayList<Integer>();
     private final List<Integer> occupiedTracks = new ArrayList<Integer>();
-
     private final Multimap<Integer, Train> trains = ArrayListMultimap.create();
     Random random = new Random();
 

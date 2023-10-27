@@ -4,7 +4,11 @@ import com.google.common.collect.ArrayListMultimap;
 import com.google.common.collect.Multimap;
 import java.time.LocalTime;
 
-public class Display {
+public class Display implements Comparable<Train>{
+
+    public LocalTime getTime() {
+        return Operator.getTime();
+    }
     public Multimap<Integer, Train> removeDepartedTrains(Multimap<Integer, Train> trains, LocalTime time) {
         Multimap<Integer, Train> availableTrains = ArrayListMultimap.create();
         for (int trainNumber : trains.keySet()) {
@@ -20,13 +24,11 @@ public class Display {
         return availableTrains;
     }
 
-    public int compareTo(Train train) {
-        return 0;
+    public int compareTo(Train firstTrain, Train secondTrain) {
+        return firstTrain.getDepartureTime().compareTo(secondTrain.getDepartureTime();
     }
 
-    public LocalTime getTime() {
-        return Operator.getTime();
-    }
+    public  Multimap<Integer, Train> reorderTrains() {}
 
     public String DepartureTable() {
         Multimap<Integer, Train> availableTrains = removeDepartedTrains(Operator.getTrains(), getTime());

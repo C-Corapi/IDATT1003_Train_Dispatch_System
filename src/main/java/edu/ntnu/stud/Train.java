@@ -11,20 +11,16 @@ public class Train {
     private String destination;
     private int track;
     private int delay;
-    private List<Integer> tracks = new ArrayList<>();
-    private List<String> destinations = List.of(
-            "Paris", "London", "Rome", "Barcelona", "Berlin",
-            "Amsterdam", "Vienna", "Zurich", "Prague", "Budapest",
-            "Athens", "Stockholm", "Warsaw", "Lisbon", "Brussels",
-            "Copenhagen", "Helsinki", "Dublin", "Krakow"
-    );
+    private final List<Integer> usedTracks = new ArrayList<>();
+    private final List<String> usedDestinations = new ArrayList<>();
     Random random = new Random();
+    Resources resources = new Resources(lines);
 
     /**
      * Constructor for Train
-     * @param delay
-     * @param destination
-     * @param track
+     * @param delay -> delay in minutes
+     * @param destination -> destination of the train
+     * @param track -> track number
      * @throws IllegalArgumentException
      *
      */
@@ -68,7 +64,7 @@ public class Train {
 
     public void setLine() {
         List<String> lines = List.of("A1", "B2", "C3", "D4");
-        this.line = lines.get(random.nextInt(lines.size()));
+        this.line = Information.getLines().get(random.nextInt(lines.size()));
     }
 
     public String getLine() {
