@@ -8,19 +8,21 @@ public class Operator {
     private static LocalTime time;
 
     public static String operatorMenu() {
-        return "To make changes to the departure table, please select one of the options below\n" +
-                "1. Display departure table" +
-                "2. Add new departure\n" +
-                "3. Assign track\n" +
-                "4. Add delay to train\n" +
-                "5. Find train based on train number\n" +
-                "6. Find train based on destination\n" +
-                "7. Change time\n" +
-                "8. Exit program\n" +
-                "\n-----------------------------------------------------\n";
+        return """
+                To make changes to the departure table, please select one of the options below
+                1. Display departure table2. Add new departure
+                3. Assign track
+                4. Add delay to train
+                5. Find train based on train number
+                6. Find train based on destination
+                7. Change time
+                8. Exit program
+
+                -----------------------------------------------------
+                """;
     }
 
-    public Operator(int hour, int minute) {
+    public init(int hour, int minute) {
         time = LocalTime.of(hour, minute, 0);
         departures = new Departures();
     }
@@ -39,11 +41,11 @@ public class Operator {
     }
 
     public String getLine(int trainNumber) {
-        return trains.get(trainNumber).iterator().next().getLine();
+        return trains.get(trainNumber).iterator().next().etLine();
     }
 
     public String getDestination(int trainNumber) {
-        return trains.get(trainNumber).iterator().next().getDestination();
+        return trains.get(trainNumber).iterator().next().etDestination();
     }
 
     public void updateDelay(int trainNumber, int delay) throws IllegalArgumentException { //Choice 4

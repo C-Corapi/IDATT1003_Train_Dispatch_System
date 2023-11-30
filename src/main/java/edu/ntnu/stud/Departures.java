@@ -79,7 +79,7 @@ public class Departures {
         trains.put(getTrainNumber(), train);
     }
 
-    public String getTrainfromNumber(int trainNumber) throws IllegalArgumentException {
+    public String getTrainFromNumber(int trainNumber) throws IllegalArgumentException {
         if (!trains.containsKey(trainNumber)) {
             throw new IllegalArgumentException("Train number does not exist");
         } //use stream to filter
@@ -87,12 +87,13 @@ public class Departures {
         return null;
     }
 
-    public String getTrainsfromDestination(String destination) throws IllegalArgumentException {
+    public String getTrainsFromDestination(String destination) throws IllegalArgumentException {
         if (destination.isEmpty()) {
             throw new IllegalArgumentException("Destination cannot be empty");
         } else if (!destinations.contains(destination)) {
             throw new IllegalArgumentException("Destination does not exist");
         } //use stream to filter
+
         return null;
     }
 }

@@ -1,8 +1,8 @@
 package edu.ntnu.stud;
 
+import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
-import java.time.LocalTime;
 import java.util.Random;
 
 public class Information {
