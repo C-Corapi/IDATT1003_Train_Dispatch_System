@@ -1,11 +1,12 @@
 package edu.ntnu.stud;
 
+import java.time.Duration;
 import java.time.LocalTime;
 
 public class TrainDeparture {
   
   private static final int UNASSIGNED_TRACK_NUMBER = -1;
-  private static final int NO_DELAY = 0;
+  private static final LocalTime NO_DELAY = LocalTime.of(0, 0);
   private static final int ZERO = 0;
   
   private final int trainNumber;
@@ -13,21 +14,18 @@ public class TrainDeparture {
   private final TrainLines line;
   private final LocalTime departureTime;
   private int track;
-  private LocalTime updatedDepartureTime;
-  private int delay;
+  private LocalTime delayedDepartureTime;
+  private LocalTime delay;
   
   ValidityManager validityManager;
   
   public TrainDeparture(int trainNumber, String destination, TrainLines line, int track,
-                        LocalTime departureTime, int delay, ValidityManager validityManager) {
-    
+                        LocalTime departureTime, LocalTime delay, ValidityManager validityManager) {
     this. validityManager = validityManager;
-    validityManager.validateTrainNumberParameter(trainNumber, "new");
-    validityManager.validateDestinationParameter(destination, "new");
+    validityManager.validateTrainNumberParameter(trainNumber, "initial");
+    validityManager.validateDestinationParameter(destination, "initial");
     validityManager.validateLineParameter(line);
     validityManager.validateDepartureTimeParameter(departureTime);
-    setTrack(track);
-    setDelay(delay);
     
     this.trainNumber = trainNumber;
     validityManager.addTrainNumber(trainNumber);
@@ -37,26 +35,50 @@ public class TrainDeparture {
     
     this.line = line;
     this.departureTime = departureTime;
-    this.updatedDepartureTime = getDepartureTime();
+    
+    setDelayedDepartureTime(delay, "initial");
+    setTrack(track);
+    setDelay(delay);
   }
   
-  public void setDelay(int delay) throws IllegalArgumentException {
+  public void setDelay(LocalTime delay) {
     validityManager.validateDelayParameter(delay, getDelayedDepartureTime());
-    this.delay += delay;
-    delayDepartureTime(delay);
+    if (delay.equals(NO_DELAY)) {
+      this.delay = delay;
+    } else {
+      this.delay = delay.plus(Duration.ofMinutes(delay.getMinute())
+          .plusHours(delay.getHour()));
+      setDelayedDepartureTime(this.delay, "other");
+    }
   }
   
-  private void delayDepartureTime(int delay) {
-    this.updatedDepartureTime = getDelayedDepartureTime().plusMinutes(delay);
+  public void setDelayedDepartureTime(LocalTime delay, String context) {
+    if (context.equalsIgnoreCase("initial")) {
+      validityManager.validateDelayParameter(delay, getDepartureTime());
+      if (delay.equals(NO_DELAY)) {
+        this.delayedDepartureTime = getDepartureTime();
+      } else {
+        this.delayedDepartureTime = getDepartureTime().plus(Duration.ofMinutes(delay.getMinute())
+            .plusHours(delay.getHour()));
+      }
+    } else if (context.equalsIgnoreCase("other")) {
+      validityManager.validateDelayParameter(delay, getDelayedDepartureTime());
+      if (delay.equals(NO_DELAY)) {
+        this.delayedDepartureTime = getDepartureTime();
+      } else {
+        this.delayedDepartureTime = getDelayedDepartureTime().plus(Duration
+            .ofMinutes(delay.getMinute()).plusHours(delay.getHour()));
+      }
+    }
   }
   
-  public void setTrack(int track) throws IllegalArgumentException {
-    LocalTime occupiedTrackLowerLimit = departureTime.minusMinutes(4);
-    LocalTime occupiedTrackUpperLimit = updatedDepartureTime.plusMinutes(3);
+  public void setTrack(int track) {
+    LocalTime occupiedTrackLowerLimit = getDepartureTime().minusMinutes(2);
+    LocalTime occupiedTrackUpperLimit = getDelayedDepartureTime().plusMinutes(2);
     
     validityManager.validateTrackParameter(track, occupiedTrackLowerLimit, occupiedTrackUpperLimit);
     
-    if (track == ZERO) {
+    if (track == ZERO || track == UNASSIGNED_TRACK_NUMBER) {
       this.track = UNASSIGNED_TRACK_NUMBER;
     } else {
       this.track = track;
@@ -91,32 +113,32 @@ public class TrainDeparture {
   }
   
   public LocalTime getDelayedDepartureTime() {
-    return updatedDepartureTime;
+    return delayedDepartureTime;
   }
   
-  public int getDelay() {
+  public LocalTime getDelay() {
     return delay;
   }
   
   public String toString() {
-    if (delay == NO_DELAY) {
+    if (delay.equals(NO_DELAY)) {
       return String.format("Train number: %d%nDestination: %s%nLine: %s%nTrack: %d%nDeparture"
-          + " Time: %s%nDelay: 0", getTrainNumber(), getDestination(), getLine(),
-          getTrack(), getDepartureTime());
+          + " Time: %s%nDelay: %s", getTrainNumber(), getDestination(), getLine(),
+          getTrack(), getDepartureTime(), getDelay());
     }
     return String.format("Train number: %d%nDestination: %s%nLine: %s%nTrack: %d%nDeparture Time: "
-            + "%s%nDelay: %d%nDelayed Departure Time: %s%n",
+            + "%s%nDelay: %s%nDelayed Departure Time: %s%n",
         getTrainNumber(), getDestination(), getLine(), getTrack(), getDepartureTime(), getDelay(),
         getDelayedDepartureTime());
   }
   
   public String toSingleLineString() {
-    if (delay == NO_DELAY) {
-      return String.format("%-20s | %-20s | %-20s | %-20s | %-20s | %-20s | ",
+    if (delay.equals(NO_DELAY)) {
+      return String.format("| %-12s | %-18s | %-10s | %-24s | %-20s | %-10s | %-22s |",
           getTrainNumber(), getDestination(), getLine(), getTrack(), getDepartureTime(),
-          getDelay());
+          getDelay(), "");
     }
-    return String.format("%-20s | %-20s | %-20s | %-20s | %-20s | %-20s | %-20s | ",
+    return String.format("| %-12s | %-18s | %-10s | %-24s | %-20s | %-10s | %-22s | ",
         getTrainNumber(), getDestination(), getLine(), getTrack(),
         getDepartureTime(), getDelay(), getDelayedDepartureTime());
   }

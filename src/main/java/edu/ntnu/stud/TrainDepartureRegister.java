@@ -3,12 +3,12 @@ package edu.ntnu.stud;
 import java.time.LocalTime;
 import java.util.Comparator;
 import java.util.HashMap;
-import java.util.List;
+import java.util.LinkedHashMap;
 import java.util.stream.Collectors;
 
 public class TrainDepartureRegister {
   
-  private final HashMap<Integer, TrainDeparture> trainDepartures;
+  private HashMap<Integer, TrainDeparture> trainDepartures;
   private LocalTime time;
   
   private final ValidityManager validityManager;
@@ -17,6 +17,13 @@ public class TrainDepartureRegister {
     this.validityManager = validityManager;
     this.trainDepartures = new HashMap<>();
     this.time = time;
+  }
+  
+  public void sortTrainDeparturesByDepartureTime() {
+    trainDepartures = trainDepartures.values().stream()
+        .sorted(Comparator.comparing(TrainDeparture::getDepartureTime))
+        .collect(Collectors.toMap(TrainDeparture::getTrainNumber, trainDeparture -> trainDeparture,
+            (trainDeparture1, trainDeparture2) -> trainDeparture1, LinkedHashMap::new));
   }
   
   public HashMap<Integer, TrainDeparture> getTrainDepartures() {
@@ -33,65 +40,73 @@ public class TrainDepartureRegister {
   }
   
   public void addTrainDeparture(int trainNumber, String destination, TrainLines line, int track,
-                                LocalTime departureTime, int delay) {
+                                LocalTime departureTime, LocalTime delay) {
     
     TrainDeparture trainDeparture = new TrainDeparture(trainNumber, destination, line, track,
         departureTime, delay, validityManager);
     
     trainDepartures.put(trainDeparture.getTrainNumber(), trainDeparture);
+    sortTrainDeparturesByDepartureTime();
   }
   
   public TrainDeparture getTrainDepartureFromNumber(int trainNumber) {
-    validityManager.validateTrainNumberParameter(trainNumber, "old");
+    validityManager.validateTrainNumberParameter(trainNumber, "other");
     
     return trainDepartures.get(trainNumber);
   }
   
-  public List<TrainDeparture> getTrainDepartureFromDestination(String destination) {
-    validityManager.validateDestinationParameter(destination, "old");
-   
-    return getTrainDepartures().values().stream()
+  public String getTrainDepartureFromDestination(String destination) {
+    validityManager.validateDestinationParameter(destination, "other");
+    
+    HashMap<Integer, TrainDeparture> trainsSortedByDestination
+        = getTrainDepartures().values().stream()
         .filter(trainDeparture -> trainDeparture.getDestination().equalsIgnoreCase(destination))
-        .collect(Collectors.toList());
+        .collect(Collectors.toMap(TrainDeparture::getTrainNumber, trainDeparture -> trainDeparture,
+            (trainDeparture1, trainDeparture2) -> trainDeparture1, HashMap::new));
+    
+    String header = String.format("| %-12s | %-18s | %-10s | %-10s | %-20s | %-10s | %-22s |",
+        "Train", "Destination", "Line",
+        "Track", "Departure Time", "Delay", "Delayed Departure Time");
+    
+    return header + "\n" + trainsSortedByDestination.values()
+        .stream()
+        .map(TrainDeparture::toSingleLineString)
+        .collect(Collectors.joining("\n"));
   }
   
   public void removeDepartedTrains() {
     getTrainDepartures().values().removeIf(trainDeparture -> trainDeparture.getDepartureTime()
-        .isAfter(getTime()));
+        .isBefore(getTime()));
   }
   
-  public void updateDelay(int delay, int trainNumber) {
-    validityManager.validateTrainNumberParameter(trainNumber, "old");
+  public void updateDelay(LocalTime delay, int trainNumber) {
+    validityManager.validateTrainNumberParameter(trainNumber, "other");
     
     getTrainDepartures().get(trainNumber).setDelay(delay);
   }
   
   public void updateTrack(int track, int trainNumber) {
-    validityManager.validateTrainNumberParameter(trainNumber, "old");
+    validityManager.validateTrainNumberParameter(trainNumber, "other");
     validityManager.validateTrackParameter(track, getTrainDepartures().get(trainNumber)
             .getDepartureTime(), getTrainDepartures().get(trainNumber).getDelayedDepartureTime());
     getTrainDepartures().get(trainNumber).setTrack(track);
   }
   
   public void removeTrack(int trainNumber) {
-    validityManager.validateTrainNumberParameter(trainNumber, "old");
+    validityManager.validateTrainNumberParameter(trainNumber, "other");
     
     getTrainDepartures().get(trainNumber).removeTrack();
   }
   
-  public HashMap<Integer, TrainDeparture> getTrainDeparturesSortedByDepartureTime() {
-    return getTrainDepartures().values().stream()
-        .sorted(Comparator.comparing(TrainDeparture::getDepartureTime))
-        .collect(Collectors.toMap(TrainDeparture::getTrainNumber, trainDeparture -> trainDeparture,
-            (trainDeparture1, trainDeparture2) -> trainDeparture1, HashMap::new));
-  }
-  
   public String toString() {
-    String header = String.format("%-20s%-20s%-20s%-20s%-20s%-20s%-20s",
-        "| Train | ", " | Destination | ", " | Line | ",
-        " | Track | ", " | Departure | ", "Delay | ", " | Updated Departure Time | ");
+    sortTrainDeparturesByDepartureTime();
+    String header = String.format("| %-12s | %-18s | %-10s | %-24s | %-20s | %-10s | %-22s |",
+        "Train", "Destination", "Line",
+        "Track (-1 if unassigned)", "Departure Time", "Delay", "Delayed Departure Time")
+        + "\n-----------------------------------------------------------------------"
+        + "-------------------------------------------------------------------";
     
-    return header + "\n" + getTrainDeparturesSortedByDepartureTime().values()
+    return header + "\n" + getTrainDepartures().values()
         .stream()
         .map(TrainDeparture::toSingleLineString)
         .collect(Collectors.joining("\n"));

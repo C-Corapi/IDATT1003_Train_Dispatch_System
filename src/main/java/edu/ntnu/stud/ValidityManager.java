@@ -11,6 +11,7 @@ public class ValidityManager {
   private static final int MAX_HOURS = 23;
   private static final int MAX_MINUTES = 59;
   private static final int ZERO = 0;
+  private static final LocalTime NO_DELAY = LocalTime.of(0, 0);
   
   private final ArrayList<Integer> trainNumbers = new ArrayList<>();
   private final ArrayList<String> destinations = new ArrayList<>();
@@ -26,14 +27,22 @@ public class ValidityManager {
     getDestinations().clear();
   }
   
+  public void validateTimeParameter(LocalTime time)
+      throws IllegalArgumentException {
+    if (time.isBefore(LocalTime.of(ZERO, ZERO)) || time.isAfter(LocalTime
+        .of(MAX_HOURS, MAX_MINUTES))) {
+      throw new IllegalArgumentException("Departure time " + time + " is invalid, "
+          + "it must be between 00:00 and 23:59");
+    }
+  }
   public void validateTrainNumberParameter(int trainNumber, String context)
       throws IllegalArgumentException {
     if (trainNumber <= ZERO) {
       throw new IllegalArgumentException("Train number cannot be less than or equal to 0");
-    } else if (context.equalsIgnoreCase("old") && !checkTrainNumberIsTaken(trainNumber)) {
-      throw new IllegalArgumentException("Train with number " + trainNumber + " does not exist");
-    } else if (context.equalsIgnoreCase("new") && checkTrainNumberIsTaken(trainNumber)) {
+    } else if (context.equalsIgnoreCase("initial") && checkTrainNumberIsTaken(trainNumber)) {
       throw new IllegalArgumentException("Train with number " + trainNumber + " already exists");
+    } else if (context.equalsIgnoreCase("other") && !checkTrainNumberIsTaken(trainNumber)) {
+      throw new IllegalArgumentException("Train with number " + trainNumber + " does not exist");
     }
   }
   
@@ -41,7 +50,7 @@ public class ValidityManager {
       throws IllegalArgumentException {
     if (destination.isEmpty()) {
       throw new IllegalArgumentException("Destination cannot be null or blank");
-    } else if (context.equalsIgnoreCase("old") && !checkIfDestinationIsInUse(destination)) {
+    } else if (context.equalsIgnoreCase("other") && !checkIfDestinationIsInUse(destination)) {
       throw new IllegalArgumentException("Train with destination " + destination
           + " does not exist");
     }
@@ -61,21 +70,19 @@ public class ValidityManager {
   
   public void validateDepartureTimeParameter(LocalTime departureTime)
       throws IllegalArgumentException {
-    if (departureTime == null) {
-      throw new IllegalArgumentException("Departure time cannot be null");
-    } else if (departureTime.isBefore(LocalTime.of(ZERO, ZERO)) || departureTime.isAfter(LocalTime
+    if (departureTime.isBefore(LocalTime.of(ZERO, ZERO)) || departureTime.isAfter(LocalTime
         .of(MAX_HOURS, MAX_MINUTES))) {
       throw new IllegalArgumentException("Departure time " + departureTime + " is invalid, "
           + "it must be between 00:00 and 23:59");
     }
   }
   
-  public void validateDelayParameter(int delay, LocalTime delayedDepartureTime)
+  public void validateDelayParameter(LocalTime delay, LocalTime previousDepartureTime)
       throws IllegalArgumentException {
-    if (delay < ZERO) {
+    if (delay.isBefore(LocalTime.of(ZERO, ZERO))) {
       throw new IllegalArgumentException("The delay must be greater than or equal to 0");
-    } else if (delayedDepartureTime.plusMinutes(delay).isAfter(
-        LocalTime.of(MAX_HOURS, MAX_MINUTES))) {
+    } else if (previousDepartureTime.plusHours(delay.getHour()).plusMinutes(delay.getMinute())
+        .isAfter(LocalTime.of(MAX_HOURS, MAX_MINUTES))) {
       throw new IllegalArgumentException("The delay" + delay
           + " cannot make departure time exceed 23:59");
     }
