@@ -1,5 +1,6 @@
 package edu.ntnu.stud;
 
+import java.time.DateTimeException;
 import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.EnumSet;
@@ -41,7 +42,7 @@ public class ValidityManager {
       throw new IllegalArgumentException("Train number cannot be less than or equal to 0");
     } else if (context.equalsIgnoreCase("initial") && checkTrainNumberIsTaken(trainNumber)) {
       throw new IllegalArgumentException("Train with number " + trainNumber + " already exists");
-    } else if (context.equalsIgnoreCase("other") && !checkTrainNumberIsTaken(trainNumber)) {
+    } else if (context.equalsIgnoreCase("later") && !checkTrainNumberIsTaken(trainNumber)) {
       throw new IllegalArgumentException("Train with number " + trainNumber + " does not exist");
     }
   }
@@ -50,7 +51,7 @@ public class ValidityManager {
       throws IllegalArgumentException {
     if (destination.isEmpty()) {
       throw new IllegalArgumentException("Destination cannot be null or blank");
-    } else if (context.equalsIgnoreCase("other") && !checkIfDestinationIsInUse(destination)) {
+    } else if (context.equalsIgnoreCase("later") && !checkIfDestinationIsInUse(destination)) {
       throw new IllegalArgumentException("Train with destination " + destination
           + " does not exist");
     }
@@ -78,12 +79,12 @@ public class ValidityManager {
   }
   
   public void validateDelayParameter(LocalTime delay, LocalTime previousDepartureTime)
-      throws IllegalArgumentException {
+      throws IllegalArgumentException, DateTimeException {
     if (delay.isBefore(LocalTime.of(ZERO, ZERO))) {
       throw new IllegalArgumentException("The delay must be greater than or equal to 0");
     } else if (previousDepartureTime.plusHours(delay.getHour()).plusMinutes(delay.getMinute())
         .isAfter(LocalTime.of(MAX_HOURS, MAX_MINUTES))) {
-      throw new IllegalArgumentException("The delay" + delay
+      throw new DateTimeException("The delay" + delay
           + " cannot make departure time exceed 23:59");
     }
   }

@@ -163,7 +163,7 @@ public class UserInterface {
             System.out.println("To assign a track to a train, please enter the following details:");
             System.out.println("Train number:");
             int trainNumber4 = scanner.nextInt();
-            validityManager.validateTrainNumberParameter(trainNumber4, "other");
+            validityManager.validateTrainNumberParameter(trainNumber4, "later");
             
             System.out.println("Track number (enter 0 or -1 to assign no track):");
             int trackNumber4 = scanner.nextInt();
@@ -187,7 +187,7 @@ public class UserInterface {
                 + "please enter the following details:");
             System.out.println("Train number:");
             int trainNumber5 = scanner.nextInt();
-            validityManager.validateTrainNumberParameter(trainNumber5, "other");
+            validityManager.validateTrainNumberParameter(trainNumber5, "later");
             
             System.out.println("Track number (enter 0 or -1 assign no track):");
             int trackNumber5 = scanner.nextInt();
@@ -211,7 +211,7 @@ public class UserInterface {
             System.out.println("To add a delay to a train, please enter the following details:");
             System.out.println("Train number:");
             int trainNumber6 = scanner.nextInt();
-            validityManager.validateTrainNumberParameter(trainNumber6, "other");
+            validityManager.validateTrainNumberParameter(trainNumber6, "later");
             
             System.out.println("Delay in 24h format (HH:MM):");
             String delay6 = scanner.next();
@@ -237,7 +237,7 @@ public class UserInterface {
                 + "please enter the following details");
             System.out.println("Train number:");
             int trainNumber7 = scanner.nextInt();
-            validityManager.validateTrainNumberParameter(trainNumber7, "other");
+            validityManager.validateTrainNumberParameter(trainNumber7, "later");
             
             System.out.println(trainDepartureRegister.getTrainDepartureFromNumber(trainNumber7));
           } catch (Exception e) {
@@ -256,7 +256,7 @@ public class UserInterface {
             System.out.println("Destination:");
             scanner.nextLine();
             String destination8 = scanner.nextLine();
-            validityManager.validateDestinationParameter(destination8, "other");
+            validityManager.validateDestinationParameter(destination8, "later");
             
             System.out.println(trainDepartureRegister
                 .getTrainDepartureFromDestination(destination8));

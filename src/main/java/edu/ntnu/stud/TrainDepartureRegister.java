@@ -14,6 +14,7 @@ public class TrainDepartureRegister {
   private final ValidityManager validityManager;
   
   public TrainDepartureRegister(LocalTime time, ValidityManager validityManager) {
+    validityManager.validateTimeParameter(time);
     this.validityManager = validityManager;
     this.trainDepartures = new HashMap<>();
     this.time = time;
@@ -50,13 +51,13 @@ public class TrainDepartureRegister {
   }
   
   public TrainDeparture getTrainDepartureFromNumber(int trainNumber) {
-    validityManager.validateTrainNumberParameter(trainNumber, "other");
+    validityManager.validateTrainNumberParameter(trainNumber, "later");
     
     return trainDepartures.get(trainNumber);
   }
   
   public String getTrainDepartureFromDestination(String destination) {
-    validityManager.validateDestinationParameter(destination, "other");
+    validityManager.validateDestinationParameter(destination, "later");
     
     HashMap<Integer, TrainDeparture> trainsSortedByDestination
         = getTrainDepartures().values().stream()
@@ -80,20 +81,20 @@ public class TrainDepartureRegister {
   }
   
   public void updateDelay(LocalTime delay, int trainNumber) {
-    validityManager.validateTrainNumberParameter(trainNumber, "other");
-    
+    validityManager.validateTrainNumberParameter(trainNumber, "later");
+    validityManager.validateDelayParameter(delay, getTrainDepartures().get(trainNumber).getDelayedDepartureTime());
     getTrainDepartures().get(trainNumber).setDelay(delay);
   }
   
   public void updateTrack(int track, int trainNumber) {
-    validityManager.validateTrainNumberParameter(trainNumber, "other");
+    validityManager.validateTrainNumberParameter(trainNumber, "later");
     validityManager.validateTrackParameter(track, getTrainDepartures().get(trainNumber)
             .getDepartureTime(), getTrainDepartures().get(trainNumber).getDelayedDepartureTime());
     getTrainDepartures().get(trainNumber).setTrack(track);
   }
   
   public void removeTrack(int trainNumber) {
-    validityManager.validateTrainNumberParameter(trainNumber, "other");
+    validityManager.validateTrainNumberParameter(trainNumber, "later");
     
     getTrainDepartures().get(trainNumber).removeTrack();
   }

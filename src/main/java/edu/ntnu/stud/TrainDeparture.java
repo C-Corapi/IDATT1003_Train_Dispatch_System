@@ -21,11 +21,13 @@ public class TrainDeparture {
   
   public TrainDeparture(int trainNumber, String destination, TrainLines line, int track,
                         LocalTime departureTime, LocalTime delay, ValidityManager validityManager) {
-    this. validityManager = validityManager;
+    
     validityManager.validateTrainNumberParameter(trainNumber, "initial");
     validityManager.validateDestinationParameter(destination, "initial");
     validityManager.validateLineParameter(line);
     validityManager.validateDepartureTimeParameter(departureTime);
+    
+    this. validityManager = validityManager;
     
     this.trainNumber = trainNumber;
     validityManager.addTrainNumber(trainNumber);
@@ -45,10 +47,13 @@ public class TrainDeparture {
     validityManager.validateDelayParameter(delay, getDelayedDepartureTime());
     if (delay.equals(NO_DELAY)) {
       this.delay = delay;
+    } else if (this.delay.equals(NO_DELAY)) {
+      this.delay = delay;
+      setDelayedDepartureTime(delay, "initial");
     } else {
-      this.delay = delay.plus(Duration.ofMinutes(delay.getMinute())
+      this.delay = getDelay().plus(Duration.ofMinutes(delay.getMinute())
           .plusHours(delay.getHour()));
-      setDelayedDepartureTime(this.delay, "other");
+      setDelayedDepartureTime(this.delay, "later");
     }
   }
   
@@ -61,7 +66,7 @@ public class TrainDeparture {
         this.delayedDepartureTime = getDepartureTime().plus(Duration.ofMinutes(delay.getMinute())
             .plusHours(delay.getHour()));
       }
-    } else if (context.equalsIgnoreCase("other")) {
+    } else if (context.equalsIgnoreCase("later")) {
       validityManager.validateDelayParameter(delay, getDelayedDepartureTime());
       if (delay.equals(NO_DELAY)) {
         this.delayedDepartureTime = getDepartureTime();
