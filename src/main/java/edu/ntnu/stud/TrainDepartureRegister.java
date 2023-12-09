@@ -65,7 +65,7 @@ public class TrainDepartureRegister {
         .collect(Collectors.toMap(TrainDeparture::getTrainNumber, trainDeparture -> trainDeparture,
             (trainDeparture1, trainDeparture2) -> trainDeparture1, HashMap::new));
     
-    String header = String.format("| %-12s | %-18s | %-10s | %-10s | %-20s | %-10s | %-22s |",
+    String header = String.format("| %-12s | %-18s | %-10s | %-24s | %-20s | %-10s | %-22s |",
         "Train", "Destination", "Line",
         "Track", "Departure Time", "Delay", "Delayed Departure Time");
     
@@ -83,7 +83,7 @@ public class TrainDepartureRegister {
   public void updateDelay(LocalTime delay, int trainNumber) {
     validityManager.validateTrainNumberParameter(trainNumber, "later");
     validityManager.validateDelayParameter(delay, getTrainDepartures().get(trainNumber).getDelayedDepartureTime());
-    getTrainDepartures().get(trainNumber).setDelay(delay);
+    getTrainDepartures().get(trainNumber).setDelay(delay, "later");
   }
   
   public void updateTrack(int track, int trainNumber) {

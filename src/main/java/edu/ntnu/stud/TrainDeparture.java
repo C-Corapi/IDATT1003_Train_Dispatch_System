@@ -39,21 +39,29 @@ public class TrainDeparture {
     this.departureTime = departureTime;
     
     setDelayedDepartureTime(delay, "initial");
+    setDelay(delay, "initial");
     setTrack(track);
-    setDelay(delay);
   }
   
-  public void setDelay(LocalTime delay) {
-    validityManager.validateDelayParameter(delay, getDelayedDepartureTime());
-    if (delay.equals(NO_DELAY)) {
-      this.delay = delay;
-    } else if (this.delay.equals(NO_DELAY)) {
-      this.delay = delay;
-      setDelayedDepartureTime(delay, "initial");
-    } else {
-      this.delay = getDelay().plus(Duration.ofMinutes(delay.getMinute())
-          .plusHours(delay.getHour()));
-      setDelayedDepartureTime(this.delay, "later");
+  public void setDelay(LocalTime delay, String context) {
+    if (context.equalsIgnoreCase("initial")) {
+      validityManager.validateDelayParameter(delay, getDepartureTime());
+      if (delay.equals(NO_DELAY)) {
+        this.delay = NO_DELAY;
+      } else {
+        this.delay = delay;
+        setDelayedDepartureTime(delay, "initial");
+      }
+    } else if (context.equalsIgnoreCase("later")) {
+      validityManager.validateDelayParameter(delay, getDelayedDepartureTime());
+      if (delay.equals(NO_DELAY)) {
+        this.delay = NO_DELAY;
+        setDelayedDepartureTime(delay, "later");
+      } else {
+        this.delay = getDelay().plus(Duration.ofMinutes(delay.getMinute())
+            .plusHours(delay.getHour()));
+        setDelayedDepartureTime(delay, "later");
+      }
     }
   }
   

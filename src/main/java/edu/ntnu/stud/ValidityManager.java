@@ -49,7 +49,7 @@ public class ValidityManager {
   
   public void validateDestinationParameter(String destination, String context)
       throws IllegalArgumentException {
-    if (destination.isEmpty()) {
+    if (destination.isEmpty() || destination.isBlank()) {
       throw new IllegalArgumentException("Destination cannot be null or blank");
     } else if (context.equalsIgnoreCase("later") && !checkIfDestinationIsInUse(destination)) {
       throw new IllegalArgumentException("Train with destination " + destination
@@ -70,21 +70,25 @@ public class ValidityManager {
   }
   
   public void validateDepartureTimeParameter(LocalTime departureTime)
-      throws IllegalArgumentException {
+      throws DateTimeException {
     if (departureTime.isBefore(LocalTime.of(ZERO, ZERO)) || departureTime.isAfter(LocalTime
         .of(MAX_HOURS, MAX_MINUTES))) {
-      throw new IllegalArgumentException("Departure time " + departureTime + " is invalid, "
+      throw new DateTimeException("Departure time " + departureTime + " is invalid, "
           + "it must be between 00:00 and 23:59");
     }
   }
   
   public void validateDelayParameter(LocalTime delay, LocalTime previousDepartureTime)
       throws IllegalArgumentException, DateTimeException {
-    if (delay.isBefore(LocalTime.of(ZERO, ZERO))) {
+    if (delay == null || delay.isBefore(NO_DELAY)) {
       throw new IllegalArgumentException("The delay must be greater than or equal to 0");
-    } else if (previousDepartureTime.plusHours(delay.getHour()).plusMinutes(delay.getMinute())
-        .isAfter(LocalTime.of(MAX_HOURS, MAX_MINUTES))) {
-      throw new DateTimeException("The delay" + delay
+    }
+    long totalDelayMinutes = delay.getHour() * 60 + delay.getMinute();
+    long totalDepartureMinutes = previousDepartureTime.getHour() * 60 + previousDepartureTime.getMinute();
+    long updatedDepartureMinutes = totalDepartureMinutes + totalDelayMinutes;
+    
+    if (updatedDepartureMinutes > 23 * 60 + 59) {
+      throw new DateTimeException("The delay " + delay
           + " cannot make departure time exceed 23:59");
     }
   }
