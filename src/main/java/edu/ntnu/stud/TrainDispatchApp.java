@@ -1,8 +1,24 @@
 package edu.ntnu.stud;
 
 /**
- * This is the main class for the train dispatch application.
+ * Main class for the Train Dispatch App.
+ * Starts the UserInterface.
+ *
+ * @since 2.3
+ * @version 3.2
+ * @author 10058
  */
 public class TrainDispatchApp {
-  // TODO: Fill in the main method and any other methods you need.
+  
+  /**
+   * Main method for the Train Dispatch App.
+   * Starts the UserInterface.
+   *
+   * @param args Command line arguments.
+   */
+  public static void main(String[] args) {
+    UserInterface.init();
+    UserInterface.start();
+    UserInterface.run();
+  }
 }
