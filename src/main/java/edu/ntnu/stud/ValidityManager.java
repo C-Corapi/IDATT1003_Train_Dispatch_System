@@ -13,6 +13,8 @@ import java.util.Set;
  * Class used to validate parameters in the {@see TrainDeparture} class.
  * Also used to store information about occupied tracks, train numbers and destinations.
  *
+ * GitHub Copilot used to generate structure of similar methods
+ *
  * @since 2.3
  * @version 3.3
  * @see TrainDeparture

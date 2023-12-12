@@ -15,6 +15,7 @@ import java.time.LocalTime;
 
 /**
  * Test class for the ValidityManager class.
+ *GitHub Copilot used to generate structure of similar tests
  *
  * @since 2.3
  * @version 3.3

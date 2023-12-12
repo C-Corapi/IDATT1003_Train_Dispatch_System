@@ -9,6 +9,8 @@ import java.util.Scanner;
  * Contains the menu and the main method.
  * Starts the program.
  *
+ * GitHub Copilot used to generate parts of code - particularly the structure for the switch-case.
+ *
  * @since 2.3
  * @version 3.3
  * @author 10058

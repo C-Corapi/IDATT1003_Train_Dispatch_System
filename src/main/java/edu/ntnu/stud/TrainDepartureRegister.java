@@ -14,6 +14,7 @@ import java.util.stream.Collectors;
  *   from the HashMap, and for updating the delay and track of a train. Furthermore, the class is
  *   able to return a String representation of the HashMap, all the trains with a certain
  *   destination, and a TrainDeparture object based on its train number.
+ *   GitHub Copilot used to generate parts of code - particularly getters and setters.
  *   </p>
  * <p>
  *   The class is also responsible for validating the parameters of the methods, and for creating
