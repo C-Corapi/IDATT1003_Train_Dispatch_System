@@ -5,8 +5,8 @@ package edu.ntnu.stud;
  * Used in the {@see TrainDeparture} class to set the train line.
  * Also used in the {@see ValidityManager} class to ensure that the train line is valid.
  *
- * @since 2.0
- * @version 1.0
+ * @since 2.1
+ * @version 2.1
  * @author 10058
  */
 

@@ -14,8 +14,8 @@ import java.time.LocalTime;
  *   TrainDeparture is a registered departure.
  *   </p>
  *
- * @since 1.0
- * @version 2.0
+ * @since 2.0
+ * @version 3.2
  * @author 10058
  */
 

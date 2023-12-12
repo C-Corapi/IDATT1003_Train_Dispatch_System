@@ -20,8 +20,8 @@ import java.util.stream.Collectors;
  *   TrainDeparture objects.
  *   </p>
  *
- * @since 1.0
- * @version 2.0
+ * @since 2.1
+ * @version 3.2
  * @author 10058
  */
 

@@ -9,8 +9,9 @@ import java.util.Scanner;
  * Contains the menu and the main method.
  * Starts the program.
  *
- * @since 2.0
- * @version 1.0
+ * @since 2.3
+ * @version 3.2
+ * @author 10058
  */
 public class UserInterface {
   private static final int CHANGE_TIME = 1;

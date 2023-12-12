@@ -13,8 +13,8 @@ import java.util.Set;
  * Class used to validate parameters in the {@see TrainDeparture} class.
  * Also used to store information about occupied tracks, train numbers and destinations.
  *
- * @since 2.0
- * @version 1.0
+ * @since 2.3
+ * @version 3.2
  * @see TrainDeparture
  */
 public class ValidityManager {
