@@ -13,6 +13,13 @@ import org.junit.jupiter.api.Test;
 import java.time.DateTimeException;
 import java.time.LocalTime;
 
+/**Test class for the TrainDeparture class.
+ *
+ * @since 2.0
+ * @version 3.3
+ * @author 10058
+ * @see TrainDeparture
+ */
 public class TrainDepartureTest {
   
   private ValidityManager validityManager;

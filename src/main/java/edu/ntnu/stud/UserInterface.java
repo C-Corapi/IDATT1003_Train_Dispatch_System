@@ -10,7 +10,7 @@ import java.util.Scanner;
  * Starts the program.
  *
  * @since 2.3
- * @version 3.2
+ * @version 3.3
  * @author 10058
  */
 public class UserInterface {
@@ -45,6 +45,8 @@ public class UserInterface {
    *   <li>Find trains based on destination</li>
    *   <li>Exit program</li>
    *   </ul>
+   *
+   * @return String containing the menu.
    */
   public static String menu() {
     return "-------------------------------------------------------"
@@ -69,7 +71,7 @@ public class UserInterface {
    *     <li>TrainLines: TrainLines[]</li>
    *     <li>Scanner: Scanner</li>
    *     </ul>
-   *     </p>
+   *
    */
   public static void init() {
     currentTime = LocalTime.of(0, 0);
@@ -110,7 +112,7 @@ public class UserInterface {
    *     <li>Prints the result of the action</li>
    *     <li>Repeats until the user enters 9</li>
    *     </ul>
-   *     </p>
+   *
    *     Additionally:
    *     <ul>
    *       <li>Reprints the menu after each action, whether successful or not.</li>
@@ -119,7 +121,7 @@ public class UserInterface {
    *       <li>Validates the user's input and prints a message to the user if the
    *       input is invalid.</li>
    *       </ul>
-   *   </p>
+   *
    */
   public static void run() {
     System.out.println("\n------------------------------------------------------------------"

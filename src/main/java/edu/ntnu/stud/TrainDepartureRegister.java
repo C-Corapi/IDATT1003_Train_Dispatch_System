@@ -21,7 +21,7 @@ import java.util.stream.Collectors;
  *   </p>
  *
  * @since 2.1
- * @version 3.2
+ * @version 3.3
  * @author 10058
  */
 
@@ -84,7 +84,7 @@ public class TrainDepartureRegister {
    *     <li>time: LocalTime</li>
    *     <li>context: String</li>
    *     </ul>
-   *     </p>
+   *
    *
    * @param time -> the current time.
    * @param context -> the context (initial or not, ie. later).
@@ -128,7 +128,7 @@ public class TrainDepartureRegister {
    *     <li>departureTime - LocalTime</li>
    *     <li>delay - LocalTime</li>
    *     </ul>
-   *     </p>
+   *
    *
    * @param trainNumber -> the train number.
    * @param destination -> the destination.
@@ -158,7 +158,7 @@ public class TrainDepartureRegister {
    *   <ul>
    *     <li>trainNumber - int</li>
    *     </ul>
-   *     </p>
+   *
    *
    * @param trainNumber int representing the train number.
    * @return TrainDeparture object.
@@ -181,7 +181,7 @@ public class TrainDepartureRegister {
    *   <ul>
    *     <li>destination - String</li>
    *     </ul>
-   *     </p>
+   *
    *
    * @param destination String representing the destination.
    * @return String representation of all the trains with a certain destination.
@@ -228,7 +228,7 @@ public class TrainDepartureRegister {
    *     <li>delay - LocalTime</li>
    *     <li>trainNumber - int</li>
    *     </ul>
-   *     </p>
+   *
    *
    * @param delay LocalTime object representing the delay.
    * @param trainNumber int representing the train number.
@@ -252,7 +252,7 @@ public class TrainDepartureRegister {
    *     <li>track: int</li>
    *     <li>trainNumber: int</li>
    *     </ul>
-   *     </p>
+   *
    *
    * @param track -> the train's new track.
    * @param trainNumber -> the train number of the train whose track is being updated.
@@ -275,7 +275,7 @@ public class TrainDepartureRegister {
    *   <ul>
    *     <li>trainNumber - int</li>
    *     </ul>
-   *     </p>
+   *
    *
    * @param trainNumber int representing the train number.
    */
