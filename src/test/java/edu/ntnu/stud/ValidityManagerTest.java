@@ -47,9 +47,9 @@ public class ValidityManagerTest {
     @DisplayName("Test validateTimeParameter with valid time parameter")
     void testValidateTimeParameterWithValidTime() {
       try {
-        validityManager.validateTimeParameter(LocalTime.of(12, 0));
-      } catch (IllegalArgumentException e) {
-        fail("Should not throw argument exception");
+        validityManager.validateTimeParameter(LocalTime.of(12, 0), LocalTime.of(11, 0));
+      } catch (DateTimeException e) {
+        fail("Should not throw date time exception");
       }
     }
     
@@ -57,10 +57,22 @@ public class ValidityManagerTest {
     @DisplayName("Test validateTimeParameter with invalid time parameter")
     void testValidateTimeParameterWithInvalidTime() {
       try {
-        validityManager.validateTimeParameter(LocalTime.of(24, 0));
+        validityManager.validateTimeParameter(LocalTime.of(-24, 0), LocalTime.of(0, 0));
         fail("Should throw illegal argument exception");
       } catch (DateTimeException e) {
-        assertEquals("Invalid value for HourOfDay (valid values 0 - 23): 24",
+        assertEquals("Invalid value for HourOfDay (valid values 0 - 23): -24",
+            e.getMessage());
+      }
+    }
+    
+    @Test
+    @DisplayName("Test validateTimeParameter with invalid (early) time parameter")
+    void testValidateTimeParameterWithInvalidEarlyTime() {
+      try {
+        validityManager.validateTimeParameter(LocalTime.of(10, 0), LocalTime.of(12, 0));
+        fail("Should throw illegal argument exception");
+      } catch (DateTimeException e) {
+        assertEquals("Departure time 10:00 is invalid, it must be after the previous departure time 12:00",
             e.getMessage());
       }
     }

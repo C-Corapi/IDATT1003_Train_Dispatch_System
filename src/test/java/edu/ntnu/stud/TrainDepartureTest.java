@@ -293,7 +293,7 @@ public class TrainDepartureTest {
     }
     
     @Test
-    @DisplayName("Test setDelayDepartureTime with setDelay")
+    @DisplayName("Test setDelayDepartureTime through setDelay")
     void testDelayedDepartureTimeWithSetDelay() {
       trainDeparture.setDelay(LocalTime.of(0, 30), "later");
       
@@ -305,49 +305,6 @@ public class TrainDepartureTest {
     @DisplayName("Test setDelayDepartureTime with zero delay parameter")
     void testSetDelayedDepartureTimeWithNoDelay() {
       assertEquals(LocalTime.of(10, 30), trainDeparture.getDelayedDepartureTime());
-    }
-    
-    @Test
-    @DisplayName("Test setDelayDepartureTime with initial delay parameter")
-    void testSetDelayedDepartureTimeWithFirstDelay() {
-      trainDeparture.setDelayedDepartureTime(LocalTime.of(0, 30), "initial");
-      
-      assertNotEquals(LocalTime.of(10, 30), trainDeparture.getDelayedDepartureTime());
-      assertEquals(LocalTime.of(11, 0), trainDeparture.getDelayedDepartureTime());
-    }
-    
-    @Test
-    @DisplayName("Test setDelayDepartureTime with later delay parameter")
-    void testSetDelayedDepartureTimeWithSecondDelay() {
-      trainDeparture.setDelayedDepartureTime(LocalTime.of(0, 30), "initial");
-      trainDeparture.setDelayedDepartureTime(LocalTime.of(0, 30), "later");
-      
-      assertNotEquals(LocalTime.of(10, 30), trainDeparture.getDelayedDepartureTime());
-      assertNotEquals(LocalTime.of(11, 0), trainDeparture.getDelayedDepartureTime());
-      assertEquals(LocalTime.of(11, 30), trainDeparture.getDelayedDepartureTime());
-    }
-    @Test
-    @DisplayName("Test setDelayedDepartureTime with invalid initial delay parameter")
-    void testInitialSetDelayedDepartureTimeWithInvalidDelay() {
-      try {
-        trainDeparture.setDelayedDepartureTime(LocalTime.of(-2, 30), "initial");
-        fail("setDelayedDepartureTime with invalid initial delay parameter not implemented correctly, "
-            + "should throw date time exception");
-      } catch (DateTimeException e) {
-        assertEquals("Invalid value for HourOfDay (valid values 0 - 23): -2", e.getMessage());
-      }
-    }
-    
-    @Test
-    @DisplayName("Test setDelayedDepartureTime with invalid later delay parameter")
-    void testLaterSetDelayedDepartureTimeWithInvalidDelay() {
-      try {
-        trainDeparture.setDelayedDepartureTime(LocalTime.of(-2, 30), "later");
-        fail("setDelayedDepartureTime with invalid later delay parameter not implemented correctly, "
-            + "should throw date time exception");
-      } catch (DateTimeException e) {
-        assertEquals("Invalid value for HourOfDay (valid values 0 - 23): -2", e.getMessage());
-      }
     }
   }
   
@@ -363,41 +320,85 @@ public class TrainDepartureTest {
     }
     
     @Test
-    @DisplayName("Test toString without delay")
-    void testToStringWithoutDelay() {
+    @DisplayName("Test toString without delay and with an assigned track parameter")
+    void testToStringWithoutDelayAndWithAssignedTrack() {
+      trainDeparture.setTrack(1);
       String expected = String.format("Train number: %d%nDestination: %s%nLine: %s%nTrack: %d%nDeparture"
-          + " Time: %s%nDelay: %s", 113, "Barcelona", TrainLines.L1, -1, LocalTime
+          + " Time: %s%nDelay: %s", 113, "Barcelona", TrainLines.L1, 1, LocalTime
           .of(10, 30), LocalTime.of(0, 0));
       
       assertEquals(expected, trainDeparture.toString());
     }
     
     @Test
-    @DisplayName("Test toString with delay")
-    void testToStringWithDelay() {
+    @DisplayName("Test toString without delay and with an unassigned track parameter")
+    void testToStringWithoutDelayAndWithUnassignedTrack() {
+      String expected = String.format("Train number: %d%nDestination: %s%nLine: %s%nTrack: %s%nDeparture"
+          + " Time: %s%nDelay: %s", 113, "Barcelona", TrainLines.L1, "", LocalTime
+          .of(10, 30), LocalTime.of(0, 0));
+      
+      assertEquals(expected, trainDeparture.toString());
+    }
+    
+    @Test
+    @DisplayName("Test toString with delay and with an assigned track parameter")
+    void testToStringWithDelayAndAssignedTrick() {
       trainDeparture.setDelay(LocalTime.of(0, 30), "later");
+      trainDeparture.setTrack(1);
       String expected = String.format("Train number: %d%nDestination: %s%nLine: %s%nTrack: %d%nDeparture"
-          + " Time: %s%nDelay: %s%nDelayed Departure Time: %s%n", 113, "Barcelona", TrainLines.L1, -1, LocalTime
+          + " Time: %s%nDelay: %s%nDelayed Departure Time: %s%n", 113, "Barcelona", TrainLines.L1, 1, LocalTime
+          .of(10, 30), LocalTime.of(0, 30), LocalTime.of(11, 0));
+      
+      assertEquals(expected, trainDeparture.toString());
+    }
+    @Test
+    @DisplayName("Test toString with delay and with an unassigned track parameter")
+    void testToStringWithDelayAndUnassignedTrack() {
+      trainDeparture.setDelay(LocalTime.of(0, 30), "later");
+      String expected = String.format("Train number: %d%nDestination: %s%nLine: %s%nTrack: %s%nDeparture"
+          + " Time: %s%nDelay: %s%nDelayed Departure Time: %s%n", 113, "Barcelona", TrainLines.L1, "", LocalTime
           .of(10, 30), LocalTime.of(0, 30), LocalTime.of(11, 0));
       
       assertEquals(expected, trainDeparture.toString());
     }
     
     @Test
-    @DisplayName("Test toSingleLineString without delay")
-    void testToSingleLineStringWithoutDelay() {
-      String expected = String.format("| %-12s | %-18s | %-10s | %-24s | %-20s | %-10s | %-22s |",
-          "113", "Barcelona", "L1", "-1", "10:30", "00:00", "");
+    @DisplayName("Test toSingleLineString without delay and with an assigned track parameter")
+    void testToSingleLineStringWithoutDelayAndAssignedTrack() {
+      trainDeparture.setTrack(1);
+      String expected = String.format("| %-12s | %-18s | %-10s | %-15s | %-20s | %-10s | %-22s |",
+          "113", "Barcelona", "L1", "1", "10:30", "00:00", "");
+      assertEquals(expected, trainDeparture.toSingleLineString());
+    }
+    @Test
+    @DisplayName("Test toSingleLineString without delay and with an unassigned track parameter")
+    void testToSingleLineStringWithoutDelayAndUnassignedTrack() {
+      String expected = String.format("| %-12s | %-18s | %-10s | %-15s | %-20s | %-10s | %-22s |",
+          "113", "Barcelona", "L1", "", "10:30", "00:00", "");
       assertEquals(expected, trainDeparture.toSingleLineString());
     }
     
     @Test
-    @DisplayName("Test toSingleLineString with delay")
-    void testToSingleLineStringWithDelay() {
+    @DisplayName("Test toSingleLineString with delay and with an assigned track parameter")
+    void testToSingleLineStringWithDelayAndWithAssignedTrack() {
       trainDeparture.setDelay(LocalTime.of(0, 30), "later");
-      String expected = String.format("| %-12s | %-18s | %-10s | %-24s | %-20s | %-10s | %-22s | ",
-          "113", "Barcelona", "L1", "-1", "10:30", "00:30", "11:00");
-      String unexpected = String.format("| %-12s | %-18s | %-10s | %-24s | %-20s | %-10s | %-22s |",
+      trainDeparture.setTrack(1);
+      String expected = String.format("| %-12s | %-18s | %-10s | %-15s | %-20s | %-10s | %-22s | ",
+          "113", "Barcelona", "L1", "1", "10:30", "00:30", "11:00");
+      String unexpected = String.format("| %-12s | %-18s | %-10s | %-15s | %-20s | %-10s | %-22s |",
+          "113", "Barcelona", "L1", "-1", "10:30", "00:00", "");
+      
+      assertNotEquals(unexpected, trainDeparture.toSingleLineString());
+      assertEquals(expected, trainDeparture.toSingleLineString());
+    }
+    
+    @Test
+    @DisplayName("Test toSingleLineString with delay and with an unassigned track parameter")
+    void testToSingleLineStringWithDelayAndWithUnassignedTrack() {
+      trainDeparture.setDelay(LocalTime.of(0, 30), "later");
+      String expected = String.format("| %-12s | %-18s | %-10s | %-15s | %-20s | %-10s | %-22s | ",
+          "113", "Barcelona", "L1", "", "10:30", "00:30", "11:00");
+      String unexpected = String.format("| %-12s | %-18s | %-10s | %-15s | %-20s | %-10s | %-22s |",
           "113", "Barcelona", "L1", "-1", "10:30", "00:00", "");
       
       assertNotEquals(unexpected, trainDeparture.toSingleLineString());

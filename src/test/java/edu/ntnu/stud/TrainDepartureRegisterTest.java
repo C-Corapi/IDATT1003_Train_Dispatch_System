@@ -121,23 +121,59 @@ public class TrainDepartureRegisterTest {
     }
     
     @Test
-    @DisplayName("Test setTime with valid time parameter")
-    void testSetTimeWithValidTime() {
-      trainDepartureRegister.setTime(LocalTime.of(10, 30));
+    @DisplayName("Test setTime with valid time  and initial context parameters")
+    void testSetInitialTimeWithValidTimeAndInitialContext() {
+      trainDepartureRegister.setTime(LocalTime.of(10, 30), "initial");
       
       assertEquals(LocalTime.of(10, 30), trainDepartureRegister.getTime());
     }
     
     @Test
-    @DisplayName("Test setTime with invalid time parameter")
-    void testSetTimeWithInvalidTime() {
+    @DisplayName("Test setTime with invalid time and initial context parameters")
+    void testSetInitialTimeWithInvalidTimeAndInitialContext() {
       try {
-        trainDepartureRegister.setTime(LocalTime.of(-1, 0));
+        trainDepartureRegister.setTime(LocalTime.of(-1, 0), "initial");
         
         fail("setTime with invalid time not implemented correctly, "
             + "should throw date time exception");
       } catch (DateTimeException e) {
         assertEquals("Invalid value for HourOfDay (valid values 0 - 23): -1", e.getMessage());
+      }
+    }
+    
+    @Test
+    @DisplayName("Test setTime with valid time and later context parameters")
+    void testSetTimeWithValidTimeAndLaterContext() {
+      trainDepartureRegister.setTime(LocalTime.of(10, 15), "initial");
+      trainDepartureRegister.setTime(LocalTime.of(10, 30), "later");
+      assertEquals(LocalTime.of(10, 30), trainDepartureRegister.getTime());
+    }
+    
+    @Test
+    @DisplayName("Test setTime with invalid (negative) time and later context parameter")
+    void testSetLaterTimeWithInvalidNegativeTime() {
+      try {
+        trainDepartureRegister.setTime(LocalTime.of(10, 15), "initial");
+        trainDepartureRegister.setTime(LocalTime.of(-1, 0), "later");
+        
+        fail("setTime with invalid time not implemented correctly, "
+            + "should throw date time exception");
+      } catch (DateTimeException e) {
+        assertEquals("Invalid value for HourOfDay (valid values 0 - 23): -1", e.getMessage());
+      }
+    }
+    
+    @Test
+    @DisplayName("Test setTime with invalid (early) time and later context parameter")
+    void testSetLaterTimeWithInvalidEarlyTimeAndLaterContext() {
+      try {
+        trainDepartureRegister.setTime(LocalTime.of(10, 15), "initial");
+        trainDepartureRegister.setTime(LocalTime.of(10, 0), "later");
+        
+        fail("setTime with invalid time not implemented correctly, "
+            + "should throw date time exception");
+      } catch (DateTimeException e) {
+        assertEquals("Departure time 10:00 is invalid, it must be after the previous departure time 10:15", e.getMessage());
       }
     }
     
@@ -268,7 +304,7 @@ public class TrainDepartureRegisterTest {
       trainDepartureRegister.addTrainDeparture(115, "Barcelona", TrainLines.L1,
           0, LocalTime.of(10, 15), LocalTime.of(0, 0));
       
-      trainDepartureRegister.setTime(LocalTime.of(10, 10));
+      trainDepartureRegister.setTime(LocalTime.of(10, 10), "initial");
       
       assertEquals(2, trainDepartureRegister.getTrainDepartures().size());
     }
@@ -411,20 +447,20 @@ public class TrainDepartureRegisterTest {
     @DisplayName("Test getTrainsFromDestination with valid destination parameter")
     void testGetTrainsFromDestinationWithValidDestination() {
       trainDepartureRegister.addTrainDeparture(113, "Barcelona", TrainLines.L1,
-          0, LocalTime.of(10, 30), LocalTime.of(0, 0));
+          1, LocalTime.of(10, 30), LocalTime.of(0, 0));
       trainDepartureRegister.addTrainDeparture(114, "Barcelona", TrainLines.L1,
           0, LocalTime.of(10, 0), LocalTime.of(0, 0));
       trainDepartureRegister.addTrainDeparture(115, "Barcelona", TrainLines.L1,
           0, LocalTime.of(10, 15), LocalTime.of(0, 0));
       
-      String expected = String.format("| %-12s | %-18s | %-10s | %-24s | %-20s | %-10s | %-22s |",
+      String expected = String.format("| %-12s | %-18s | %-10s | %-15s | %-20s | %-10s | %-22s |",
           "Train", "Destination", "Line", "Track", "Departure Time", "Delay", "Delayed Departure Time")
-          + "\n" + String.format("| %-12s | %-18s | %-10s | %-24s | %-20s | %-10s | %-22s |",
-          "113", "Barcelona", "L1", "-1", "10:30", "00:00", "")
-          + "\n" + String.format("| %-12s | %-18s | %-10s | %-24s | %-20s | %-10s | %-22s |",
-          "114", "Barcelona", "L1", "-1", "10:00", "00:00", "")
-          + "\n" + String.format("| %-12s | %-18s | %-10s | %-24s | %-20s | %-10s | %-22s |",
-          "115", "Barcelona", "L1", "-1", "10:15", "00:00", "");
+          + "\n" + String.format("| %-12s | %-18s | %-10s | %-15s | %-20s | %-10s | %-22s |",
+          "113", "Barcelona", "L1", "1", "10:30", "00:00", "")
+          + "\n" + String.format("| %-12s | %-18s | %-10s | %-15s | %-20s | %-10s | %-22s |",
+          "114", "Barcelona", "L1", "", "10:00", "00:00", "")
+          + "\n" + String.format("| %-12s | %-18s | %-10s | %-15s | %-20s | %-10s | %-22s |",
+          "115", "Barcelona", "L1", "", "10:15", "00:00", "");
       
       assertEquals(expected, trainDepartureRegister.getTrainDepartureFromDestination("Barcelona"));
     }
@@ -434,7 +470,7 @@ public class TrainDepartureRegisterTest {
     void testGetTrainsFromDestinationWithInValidDestination() {
       try {
         trainDepartureRegister.addTrainDeparture(113, "Barcelona", TrainLines.L1,
-            0, LocalTime.of(10, 30), LocalTime.of(0, 0));
+            1, LocalTime.of(10, 30), LocalTime.of(0, 0));
         trainDepartureRegister.addTrainDeparture(114, "Barcelona", TrainLines.L1,
             0, LocalTime.of(10, 0), LocalTime.of(0, 0));
         trainDepartureRegister.addTrainDeparture(115, "Barcelona", TrainLines.L1,
@@ -452,23 +488,23 @@ public class TrainDepartureRegisterTest {
     @DisplayName("Test toString with valid parameters")
     void testToString() {
       trainDepartureRegister.addTrainDeparture(113, "Barcelona", TrainLines.L1,
-          0, LocalTime.of(10, 30), LocalTime.of(0, 0));
+          1, LocalTime.of(10, 30), LocalTime.of(0, 0));
       trainDepartureRegister.addTrainDeparture(114, "Barcelona", TrainLines.L1,
           0, LocalTime.of(10, 0), LocalTime.of(0, 0));
       trainDepartureRegister.addTrainDeparture(115, "Barcelona", TrainLines.L1,
           0, LocalTime.of(10, 15), LocalTime.of(0, 0));
       
-      String expected = String.format("| %-12s | %-18s | %-10s | %-24s | %-20s | %-10s | %-22s |",
+      String expected = String.format("| %-12s | %-18s | %-10s | %-15s | %-20s | %-10s | %-22s |",
           "Train", "Destination", "Line",
-          "Track (-1 if unassigned)", "Departure Time", "Delay", "Delayed Departure Time")
+          "Track", "Departure Time", "Delay", "Delayed Departure Time")
           + "\n-----------------------------------------------------------------------"
           + "-------------------------------------------------------------------"
-          + "\n" + String.format("| %-12s | %-18s | %-10s | %-24s | %-20s | %-10s | %-22s |",
-          "114", "Barcelona", "L1", "-1", "10:00", "00:00", "")
-          + "\n" + String.format("| %-12s | %-18s | %-10s | %-24s | %-20s | %-10s | %-22s |",
-          "115", "Barcelona", "L1", "-1", "10:15", "00:00", "")
-          + "\n" + String.format("| %-12s | %-18s | %-10s | %-24s | %-20s | %-10s | %-22s |",
-          "113", "Barcelona", "L1", "-1", "10:30", "00:00", "");
+          + "\n" + String.format("| %-12s | %-18s | %-10s | %-15s | %-20s | %-10s | %-22s |",
+          "114", "Barcelona", "L1", "", "10:00", "00:00", "")
+          + "\n" + String.format("| %-12s | %-18s | %-10s | %-15s | %-20s | %-10s | %-22s |",
+          "115", "Barcelona", "L1", "", "10:15", "00:00", "")
+          + "\n" + String.format("| %-12s | %-18s | %-10s | %-15s | %-20s | %-10s | %-22s |",
+          "113", "Barcelona", "L1", "1", "10:30", "00:00", "");
       
       assertEquals(expected, trainDepartureRegister.toString());
     }

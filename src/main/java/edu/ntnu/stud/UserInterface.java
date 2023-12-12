@@ -4,6 +4,14 @@ import java.time.LocalTime;
 import java.util.InputMismatchException;
 import java.util.Scanner;
 
+/**
+ * Class for the UserInterface.
+ * Contains the menu and the main method.
+ * Starts the program.
+ *
+ * @since 2.0
+ * @version 1.0
+ */
 public class UserInterface {
   private static final int CHANGE_TIME = 1;
   private static final int DISPLAY_DEPARTURE_TABLE = 2;
@@ -19,7 +27,24 @@ public class UserInterface {
   private static TrainDepartureRegister trainDepartureRegister;
   private static TrainLines[] trainLines;
   private static Scanner scanner;
+  private static LocalTime currentTime;
   
+  /**
+   * Static method containing the user menu as a String.
+   * Allows the user to perform any of the below actions by entering the corresponding number.
+   * Actions:
+   * <ul>
+   *   <li>Change time</li>
+   *   <li>Display departure table</li>
+   *   <li>Register new train departure</li>
+   *   <li>Assign track</li>
+   *   <li>Reassign track</li>
+   *   <li>Add delay to train</li>
+   *   <li>Find train based on train number</li>
+   *   <li>Find trains based on destination</li>
+   *   <li>Exit program</li>
+   *   </ul>
+   */
   public static String menu() {
     return "-------------------------------------------------------"
         + "-----------------------------------------------------------------------------------\n"
@@ -32,13 +57,34 @@ public class UserInterface {
         + "------------------------------";
   }
   
+  /**
+   * Static method for initializing the program.
+   * <p>
+   *   Initializes the following:
+   *   <ul>
+   *     <li>time: localTime</li>
+   *     <li>ValidityManager: ValidityManager</li>
+   *     <li>TrainDepartureRegister: TrainDepartureRegister</li>
+   *     <li>TrainLines: TrainLines[]</li>
+   *     <li>Scanner: Scanner</li>
+   *     </ul>
+   *     </p>
+   */
   public static void init() {
+    currentTime = LocalTime.of(0, 0);
     validityManager = new ValidityManager();
-    trainDepartureRegister = new TrainDepartureRegister(LocalTime.of(0, 0), validityManager);
+    trainDepartureRegister = new TrainDepartureRegister(currentTime, validityManager);
     trainLines = TrainLines.values();
     scanner = new Scanner(System.in);
   }
   
+  /**
+   * Static method for starting the program.
+   * <p>
+   *   Adds some train departures to the TrainDepartureRegister.
+   *   Prints the TrainDepartureRegister.
+   *   </p>
+   */
   public static void start() {
     trainDepartureRegister.addTrainDeparture(113, "Barcelona", trainLines[1],
         0, LocalTime.of(10, 30), LocalTime.of(0, 0));
@@ -52,6 +98,28 @@ public class UserInterface {
     System.out.println("\n" + trainDepartureRegister);
   }
   
+  /**
+   * Static method for running the program.
+   * <p>
+   *   Contains the main loop of the program with the following functions:
+   *   <ul>
+   *     <li>Prints the menu</li>
+   *     <li>Gets the user's choice</li>
+   *     <li>Performs the corresponding action</li>
+   *     <li>Prints the result of the action</li>
+   *     <li>Repeats until the user enters 9</li>
+   *     </ul>
+   *     </p>
+   *     Additionally:
+   *     <ul>
+   *       <li>Reprints the menu after each action, whether successful or not.</li>
+   *       <li>Repeats until the user enters a valid choice.</li>
+   *       <li>Catches exceptions and prints a message to the user.</li>
+   *       <li>Validates the user's input and prints a message to the user if the
+   *       input is invalid.</li>
+   *       </ul>
+   *   </p>
+   */
   public static void run() {
     System.out.println("\n------------------------------------------------------------------"
         + "------------------------------------------------------------------------");
@@ -65,7 +133,8 @@ public class UserInterface {
         choice = scanner.nextInt();
       } catch (Exception e) {
         if (e instanceof InputMismatchException) {
-          System.out.println("Invalid input, check your input type or formatting. \nPlease try again.");
+          System.out.println("Invalid input, check your input type or formatting. "
+              + "\nPlease try again.");
         } else {
           System.out.println("Unexpected error: " + e.getMessage() + ". \nPlease try again.");
         }
@@ -82,12 +151,15 @@ public class UserInterface {
             String[] splitTime1 =  time1.split(":");
             int hour1 = Integer.parseInt(splitTime1[0]);
             int minute1 = Integer.parseInt(splitTime1[1]);
-            validityManager.validateTimeParameter(LocalTime.of(hour1, minute1));
-            trainDepartureRegister.setTime(LocalTime.of(hour1, minute1));
+            validityManager.validateTimeParameter(LocalTime.of(hour1, minute1), currentTime);
+            trainDepartureRegister.setTime(LocalTime.of(hour1, minute1), "later");
+            currentTime = LocalTime.of(hour1, minute1);
+            
             System.out.println("Time changed!");
           } catch (Exception e) {
             if (e instanceof InputMismatchException) {
-              System.out.println("Invalid input, check your input type or formatting. \nPlease try again.");
+              System.out.println("Invalid input, check your input type or formatting. "
+                  + "\nPlease try again.");
             } else {
               System.out.println("Unexpected error: " + e.getMessage() + ". \nPlease try again.");
             }
@@ -98,7 +170,8 @@ public class UserInterface {
             System.out.println(trainDepartureRegister.toString());
           } catch (Exception e) {
             if (e instanceof InputMismatchException) {
-              System.out.println("Invalid input, check your input type or formatting. \nPlease try again.");
+              System.out.println("Invalid input, check your input type or formatting. "
+                  + "\nPlease try again.");
             } else {
               System.out.println("Unexpected error: " + e.getMessage() + ". \nPlease try again.");
             }
@@ -151,7 +224,8 @@ public class UserInterface {
               System.out.println("That line is not a valid line or does not run through this "
                   + "train station. \nPlease try again.");
             } else if (e instanceof InputMismatchException) {
-              System.out.println("Invalid input, check your input type or formatting. \nPlease try again.");
+              System.out.println("Invalid input, check your input type or formatting. "
+                  + "\nPlease try again.");
             } else {
               System.out.println("Unexpected error: " + e.getMessage() + ". \nPlease try again.");
             }
@@ -174,7 +248,8 @@ public class UserInterface {
             System.out.println("Track assigned!");
           } catch (Exception e) {
             if (e instanceof InputMismatchException) {
-              System.out.println("Invalid input, check your input type or formatting. \nPlease try again.");
+              System.out.println("Invalid input, check your input type or formatting. "
+                  + "\nPlease try again.");
             } else {
               System.out.println("Unexpected error: " + e.getMessage() + ". \nPlease try again.");
             }
@@ -199,7 +274,8 @@ public class UserInterface {
             System.out.println("Track reassigned!");
           } catch (Exception e) {
             if (e instanceof InputMismatchException) {
-              System.out.println("Invalid input, check your input type or formatting. \nPlease try again.");
+              System.out.println("Invalid input, check your input type or formatting. "
+                  + "\nPlease try again.");
             } else {
               System.out.println("Unexpected error: " + e.getMessage() + ". \nPlease try again.");
             }
@@ -224,7 +300,8 @@ public class UserInterface {
             System.out.println("Delay added!");
           } catch (Exception e) {
             if (e instanceof InputMismatchException) {
-              System.out.println("Invalid input, check your input type or formatting. \nPlease try again.");
+              System.out.println("Invalid input, check your input type or formatting. "
+                  + "\nPlease try again.");
             } else {
               System.out.println("Unexpected error: " + e.getMessage() + ". \nPlease try again.");
             }
@@ -242,7 +319,8 @@ public class UserInterface {
             System.out.println(trainDepartureRegister.getTrainDepartureFromNumber(trainNumber7));
           } catch (Exception e) {
             if (e instanceof InputMismatchException) {
-              System.out.println("Invalid input, check your input type or formatting. \nPlease try again.");
+              System.out.println("Invalid input, check your input type or formatting. "
+                  + "\nPlease try again.");
             } else {
               System.out.println("Unexpected error: " + e.getMessage() + ". \nPlease try again.");
             }
@@ -262,7 +340,8 @@ public class UserInterface {
                 .getTrainDepartureFromDestination(destination8));
           } catch (Exception e) {
             if (e instanceof InputMismatchException) {
-              System.out.println("Invalid input, check your input type or formatting. \nPlease try again.");
+              System.out.println("Invalid input, check your input type or formatting. "
+                  + "\nPlease try again.");
             } else {
               System.out.println("Unexpected error: " + e.getMessage() + ". \nPlease try again.");
             }
@@ -276,7 +355,8 @@ public class UserInterface {
               choice = scanner.nextInt();
             } catch (Exception e) {
               if (e instanceof InputMismatchException) {
-                System.out.println("Invalid input, check your input type or formatting. \nPlease try again.");
+                System.out.println("Invalid input, check your input type or formatting. "
+                    + "\nPlease try again.");
               } else {
                 System.out.println("Unexpected error: " + e.getMessage() + ". \nPlease try again.");
               }
