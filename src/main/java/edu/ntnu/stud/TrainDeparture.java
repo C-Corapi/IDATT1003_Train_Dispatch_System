@@ -12,6 +12,7 @@ import java.time.LocalTime;
  *   It also interacts with a {@see ValidityManager} for validation of input parameters
  *   and is used in the {@see TrainDepartureRegister} class where each instance of
  *   TrainDeparture is a registered departure.
+ *   GitHub Copilot used to generate parts of code - particularly getters and setters.
  *   </p>
  *
  * @since 2.0

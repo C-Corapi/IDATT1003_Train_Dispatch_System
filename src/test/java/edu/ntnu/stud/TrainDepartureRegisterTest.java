@@ -14,6 +14,7 @@ import java.time.DateTimeException;
 import java.time.LocalTime;
 
 /** Test class for TrainDepartureRegister.
+ * GitHub Copilot used to generate structure of similar tests
  *
  * @since 2.1
  * @version 3.3
