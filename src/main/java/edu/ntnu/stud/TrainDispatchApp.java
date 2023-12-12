@@ -5,7 +5,7 @@ package edu.ntnu.stud;
  * Starts the UserInterface.
  *
  * @since 2.3
- * @version 3.2
+ * @version 3.3
  * @author 10058
  */
 public class TrainDispatchApp {

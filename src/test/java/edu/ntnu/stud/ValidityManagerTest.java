@@ -13,6 +13,14 @@ import org.junit.jupiter.api.Test;
 import java.time.DateTimeException;
 import java.time.LocalTime;
 
+/**
+ * Test class for the ValidityManager class.
+ *
+ * @since 2.3
+ * @version 3.3
+ * @author 10058
+ * @see ValidityManager
+ */
 public class ValidityManagerTest {
   
   @Nested

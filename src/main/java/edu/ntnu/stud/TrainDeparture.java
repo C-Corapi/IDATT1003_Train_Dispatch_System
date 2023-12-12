@@ -4,7 +4,7 @@ import java.time.Duration;
 import java.time.LocalTime;
 
 /**
- * The {@code TrainDeparture} class contains and controls the information for a train departure,
+ * Class that contains and controls the information for a train departure,
  * including the train number, destination, train line, departure time, delay, track, and
  * delayed departure time.
  * <p>
@@ -15,7 +15,7 @@ import java.time.LocalTime;
  *   </p>
  *
  * @since 2.0
- * @version 3.2
+ * @version 3.3
  * @author 10058
  */
 
@@ -48,7 +48,7 @@ public class TrainDeparture {
    *     <li>delay: LocalTime</li>
    *     <li>validityManager: ValidityManager</li>
    *     </ul>
-   *     </p>
+   *
    * <p>
    *   The constructor validates the input parameters using the {@see ValidityManager} class.
    *   If the parameters are valid, the constructor sets the parameters to the corresponding
@@ -99,7 +99,7 @@ public class TrainDeparture {
    *     <li>departureTime: LocalTime</li>
    *     <li>validityManager: ValidityManager</li>
    *     </ul>
-   *     </p>
+   *
    * <p>
    *   The method validates the input parameters using the {@see ValidityManager} class.
    *   If the parameters are valid, the method sets the parameters to the corresponding
@@ -184,7 +184,7 @@ public class TrainDeparture {
    *     <li>occupiedTrackUpperLimit: LocalTime</li>
    *     <li>validityManager: ValidityManager</li>
    *     </ul>
-   *     </p>
+   *
    * <p>
    *   The method validates the input parameters using the {@see ValidityManager} class
    *   where the occupiedTrackLowerLimit and occupiedTrackUpperLimit are calculated
@@ -298,7 +298,7 @@ public class TrainDeparture {
    *     <li>Delay: LocalTime</li>
    *     <li>Delayed departure time: LocalTime</li>
    *     </ul>
-   *     </p>
+   *
    * <p>
    *   If there is no delay, departure time is blank.
    *   If no track is assigned, track is blank.
@@ -342,7 +342,7 @@ public class TrainDeparture {
    *     <li>Delay: LocalTime</li>
    *     <li>Delayed departure time: LocalTime</li>
    *     </ul>
-   *     </p>
+   *
    * <p>
    *   If there is no delay, departure time is blank.
    *   If no track is assigned, track is blank.

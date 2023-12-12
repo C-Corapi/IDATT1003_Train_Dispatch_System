@@ -14,7 +14,7 @@ import java.util.Set;
  * Also used to store information about occupied tracks, train numbers and destinations.
  *
  * @since 2.3
- * @version 3.2
+ * @version 3.3
  * @see TrainDeparture
  */
 public class ValidityManager {
@@ -58,7 +58,7 @@ public class ValidityManager {
    *     <li>newTime: LocalTime</li>
    *     <li>previousTime: LocalTime</li>
    *     </ul>
-   *     </p>
+   *
    *
    * @param newTime -> the new time being set
    * @param previousTime -> the previous time set
@@ -85,7 +85,7 @@ public class ValidityManager {
    *     <li>trainNumber: int</li>
    *     <li>context: String</li>
    *     </ul>
-   *     </p>
+   *
    *
    * @param trainNumber -> the train number to validate
    * @param context -> the context in which the method is called. If the context is "initial",
@@ -113,7 +113,7 @@ public class ValidityManager {
    *     <li>destination: String</li>
    *     <li>context: String</li>
    *     </ul>
-   *     </p>
+   *
    *
    * @param destination -> the destination to validate
    * @param context -> the context in which the method is called. If the context is "initial",
@@ -139,7 +139,7 @@ public class ValidityManager {
    *   <ul>
    *     <li>line: TrainLines</li>
    *     </ul>
-   *     </p>
+   *
    *
    * @param line -> the line to validate
    * @throws IllegalArgumentException if the line parameter is invalid (null, or if the line
@@ -164,7 +164,7 @@ public class ValidityManager {
    *   <ul>
    *     <li>departureTime: LocalTime</li>
    *     </ul>
-   *     </p>
+   *
    *
    * @param departureTime -> the departure time to validate
    * @throws DateTimeException if the departure time parameter is invalid (null, before 00:00,
@@ -187,7 +187,7 @@ public class ValidityManager {
    *     <li>delay: LocalTime</li>
    *     <li>previousDepartureTime: LocalTime</li>
    *     </ul>
-   *     </p>
+   *
    *
    * @param delay -> the delay being added to the departure time
    * @param previousDepartureTime -> the previous departure time the delay will be added to
@@ -220,7 +220,7 @@ public class ValidityManager {
    *     <li>occupiedTrackLowerLimit: LocalTime</li>
    *     <li>occupiedTrackUpperLimit: LocalTime</li>
    *     </ul>
-   *     </p>
+   *
    *
    * @param track -> the track to validate
    * @param occupiedTrackLowerLimit -> the lower limit of the time interval in which the track
@@ -252,9 +252,10 @@ public class ValidityManager {
    *    <ul>
    *      <li>departureTime: LocalTime</li>
    *      </ul>
-   *      </p>
+   *
    *
    * @param departureTime -> the departure time the delay will be added to
+   * @param track -> the track to remove from the occupied tracks collection
    * @throws DateTimeException if the delayed departure time parameter is invalid (null, before
    *                           00:00, after 23:59, or before the departure time)
    */
@@ -271,7 +272,7 @@ public class ValidityManager {
    *     <li>lowerTimeLimit: LocalTime</li>
    *     <li>upperTimeLimit: LocalTime</li>
    *     </ul>
-   *     </p>
+   *
    *
    * @param track -> the track to check
    * @param lowerTimeLimit -> the lower limit of the time interval in which the track
@@ -295,7 +296,7 @@ public class ValidityManager {
    *   <ul>
    *     <li>trainNumber: int</li>
    *     </ul>
-   *     </p>
+   *
    *
    * @param trainNumber -> the train number to check
    * @return true if the train number is already taken, false if not
@@ -311,7 +312,7 @@ public class ValidityManager {
    *    <ul>
    *      <li>destination: String</li>
    *      </ul>
-   *      </p>
+   *
    *
    * @param destination -> the destination to check
    * @return true if the destination is already in use, false if not
@@ -354,7 +355,7 @@ public class ValidityManager {
    *   <ul>
    *     <li>trainNumber: int</li>
    *     </ul>
-   *     </p>
+   *
    *
    * @param trainNumber -> the train number to add to the train numbers collection
    */
@@ -369,7 +370,7 @@ public class ValidityManager {
    *   <ul>
    *     <li>destination: String</li>
    *     </ul>
-   *     </p>
+   *
    *
    * @param destination -> the destination to add to the destinations collection
    */
@@ -385,7 +386,7 @@ public class ValidityManager {
    *     <li>departureTime: LocalTime</li>
    *     <li>track: int</li>
    *     </ul>
-   *     </p>
+   *
    *
    * @param departureTime -> the departure time of the train departure
    * @param track -> the track of the train departure
