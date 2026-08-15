@@ -2,7 +2,6 @@
 This file uses Mark Down syntax. For more information see [here](https://www.markdownguide.org/basic-syntax/).
 
 STUDENT NAME = Charlotte Corapi  
-STUDENT ID = 558689 CHECK THAT YOU SHOULDNT BE USING CANDIDATE NUMBER INSTEAD (10058)
 
 ## Project description
 
